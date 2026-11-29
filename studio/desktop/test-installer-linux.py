@@ -48,7 +48,7 @@ def main():
     production=json.loads((release/'cyinstaller.json').read_text());app_id=production['app']['id']
     trust=digest(repo/'.cyinstaller/cyinstaller.json')
     sandbox=storage/'sandbox';home=sandbox/'home';data=home/'.local/share';state=data/'cyinstaller/apps'/app_id
-    installed=home/'.local/opt/CyDocStudio-CyInstaller';profile=data/'CyDocStudio';feed=storage/'releases/MrMybal/CyDoc'
+    installed=home/'.local/opt/CyDoc Studio';profile=data/'CyDocStudio';feed=storage/'releases/MrMybal/CyDoc'
     feed.mkdir(parents=True,exist_ok=args.resume_setup)
     environment={key:value for key,value in os.environ.items() if key not in
                  ('CYI_RELEASES_DIR','CYI_CAPTURE_LAUNCH','CYI_TEST_FAIL','CYDOC_CYMCP_HOST','CYDOC_STUDIO_ORIGIN','CYDOC_STUDIO_TOKEN',

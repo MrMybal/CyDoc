@@ -189,3 +189,10 @@ Studio builds its theme catalog, labels and palette tokens from the library regi
 ## Studio 0.2.1 distributions
 
 Installed `.exe`/`.run` and Debian `.deb` packages retain the existing per-user data paths. Complete `*-portable.zip` archives include their own `_cyinstall/` engine and use local `UserData/` for settings, workspaces, jobs and browser profiles. Their `*-portable-payload.zip` companions are updater inputs. Keep all files together when moving a portable copy; its updater operates on that copy only. Raw build payloads are not autonomous portable releases. See [migration](../.cyinstaller/MIGRATION.md) for old 0.2.0 installed/portable copies.
+
+
+## Installation folder
+
+Windows setup proposes `%LOCALAPPDATA%/Programs/CyDoc Studio`; the Linux `.run` proposes `~/.local/opt/CyDoc Studio`. Choose another empty folder in the installer if preferred, with the required write permissions. The `.deb` uses its fixed APT-managed program location; choose `.run` for a custom location. Shortcuts and uninstallation use the product name **CyDoc Studio**.
+
+Earlier packages proposed `CyDocStudio-CyInstaller`. Correcting the default does not move those installations. You can keep their current folder and continue updating normally. To change it, close Studio, back up its per-user data and external projects, uninstall while retaining configuration/data/user files, then install the corrected setup into the empty folder you chose. Reopen and check the same projects/settings. Do not rename the installed folder or alter its receipt. If the proposed destination already contains another installation or files, back them up and use its supported uninstaller first.

@@ -21,3 +21,14 @@ Les archives `*-portable.zip` complètes possèdent leur moteur `_cyinstall/` et
 La vérification utilise le dépôt GitHub configuré, HTTPS et SHA-256, sans signature cryptographique des mises à jour ni signature Authenticode. Pour remplacer une installation 0.2.0 ayant adopté Ed25519, suivez la [réinstallation conservant les données](https://github.com/MrMybal/CyDoc/blob/main/.cyinstaller/MIGRATION.md).
 
 Les onglets Éditeur, Documentation, Assistant, Mises à jour, Options et MCP / SDK local partagent le même espace de travail. Les manuels exportés s'ouvrent avec `Documentation.html`, sans Studio ni serveur. Les licences des composants figurent dans `LICENCES/`.
+
+
+## Installation folder
+
+Windows setup proposes `%LOCALAPPDATA%/Programs/CyDoc Studio`; the Linux `.run` proposes `~/.local/opt/CyDoc Studio`. Choose another empty folder in the installer if preferred, with the required write permissions. The `.deb` uses its fixed APT-managed program location; choose `.run` for a custom location. Shortcuts and uninstallation use the product name **CyDoc Studio**.
+
+Earlier packages proposed `CyDocStudio-CyInstaller`. Correcting the default does not move those installations. You can keep their current folder and continue updating normally. To change it, close Studio, back up its per-user data and external projects, uninstall while retaining configuration/data/user files, then install the corrected setup into the empty folder you chose. Reopen and check the same projects/settings. Do not rename the installed folder or alter its receipt. If the proposed destination already contains another installation or files, back them up and use its supported uninstaller first.
+
+Le setup Windows propose `%LOCALAPPDATA%/Programs/CyDoc Studio` ; le `.run` Linux propose `~/.local/opt/CyDoc Studio`. Vous pouvez choisir un autre dossier vide dans l’installeur, avec les droits d’écriture nécessaires. Le `.deb` utilise son emplacement de programme fixe géré par APT ; choisissez le `.run` pour un emplacement personnalisé. Les raccourcis et la désinstallation utilisent le nom **CyDoc Studio**.
+
+Les premiers paquets proposaient `CyDocStudio-CyInstaller`. Corriger la valeur par défaut ne déplace pas ces installations. Vous pouvez conserver leur dossier et continuer les mises à jour normalement. Pour en changer, fermez Studio, sauvegardez les données personnelles et les projets externes, désinstallez en conservant configuration/données/fichiers utilisateur, puis installez le setup corrigé dans le dossier vide choisi. Rouvrez et vérifiez les mêmes projets et paramètres. Ne renommez pas le dossier installé et ne modifiez pas son reçu. Si la destination proposée contient une autre installation ou des fichiers, sauvegardez-les et utilisez d’abord sa procédure de désinstallation prise en charge.

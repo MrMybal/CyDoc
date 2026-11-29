@@ -58,6 +58,8 @@ Studio 0.2.1 uses CyMCPSDK 0.7.5 for the integrated assistant and local automati
 
 ## Installation
 
+Windows setup proposes `%LOCALAPPDATA%/Programs/CyDoc Studio`; the Linux `.run` proposes `~/.local/opt/CyDoc Studio`. Choose another empty folder in the installer if preferred, with the required write permissions. The `.deb` uses its fixed APT-managed program location; choose `.run` for a custom location. Shortcuts and uninstallation use the product name **CyDoc Studio**. Existing installations are not moved.
+
 ### Install Studio on Windows or Linux
 
 1. Download the [Windows x64 setup](https://github.com/MrMybal/CyDoc/releases/download/v0.2.1/CyDocStudio-0.2.1-win-x64-setup.exe) or [Linux x64 setup](https://github.com/MrMybal/CyDoc/releases/download/v0.2.1/CyDocStudio-0.2.1-linux-x64-setup.run).

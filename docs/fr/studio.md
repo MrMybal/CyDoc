@@ -4,7 +4,7 @@ title: CyDoc Studio
 description: Écrire, organiser et publier une documentation avec l’éditeur visuel et Markdown.
 section: Premiers pas
 order: 3
-sourceRevision: 9
+sourceRevision: 10
 ---
 CyDoc Studio est l’éditeur facultatif des manuels CyDoc. Travaillez en local sans compte, ou rejoignez un espace hébergé pour écrire en équipe. Votre documentation publiée reste indépendante de Studio.
 
@@ -97,6 +97,14 @@ Les réponses apparaissent progressivement. Utilisez **Arrêter** pour interromp
 Donnez un nom à la conversation pour conserver son historique privé et laissez **Reprendre la conversation enregistrée** coché pour la retrouver. Utilisez un autre nom pour une nouvelle conversation. Les fournisseurs locaux facultatifs utilisent un service Ollama, LM Studio ou llama.cpp existant ; ouvrir Studio ne nécessite aucun téléchargement de modèle.
 
 ## Installer et mettre à jour Studio {#updates}
+
+### Choisir le dossier d’installation {#installation-folder}
+
+Le setup Windows propose `%LOCALAPPDATA%/Programs/CyDoc Studio` ; le `.run` Linux propose `~/.local/opt/CyDoc Studio`. Vous pouvez choisir un autre dossier vide dans l’installeur, avec les droits d’écriture nécessaires. Le `.deb` utilise son emplacement de programme fixe géré par APT ; choisissez le `.run` pour un emplacement personnalisé. Les raccourcis et la désinstallation utilisent le nom **CyDoc Studio**.
+
+Les premiers paquets proposaient `CyDocStudio-CyInstaller`. Corriger la valeur par défaut ne déplace pas ces installations. Vous pouvez conserver leur dossier et continuer les mises à jour normalement. Pour en changer, fermez Studio, sauvegardez les données personnelles et les projets externes, désinstallez en conservant configuration/données/fichiers utilisateur, puis installez le setup corrigé dans le dossier vide choisi. Rouvrez et vérifiez les mêmes projets et paramètres. Ne renommez pas le dossier installé et ne modifiez pas son reçu. Si la destination proposée contient une autre installation ou des fichiers, sauvegardez-les et utilisez d’abord sa procédure de désinstallation prise en charge.
+
+### Mettre à jour la copie installée
 
 Studio 0.2.1 inclut le setup CyInstaller et un onglet **Mises à jour**. Fermez Studio avant de lancer le setup hors ligne vers un dossier d’installation vide. Les projets, résultats de tâches et brouillons du navigateur d’une installation existante conservent leurs emplacements de données. Une installation et un portable autonome utilisent des dossiers de données distincts ; passer de l’un à l’autre nécessite une copie explicite de vos données privées. Les préférences des anciennes installations sont copiées dans le sous-dossier `config/` du dossier de données existant ; leurs anciennes copies restent disponibles.
 

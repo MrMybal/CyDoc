@@ -4,7 +4,7 @@ title: CyDoc Studio
 description: Write, organize and publish documentation with the visual and Markdown editor.
 section: Getting started
 order: 3
-revision: 9
+revision: 10
 ---
 CyDoc Studio is the optional editor for CyDoc manuals. Work locally without an account, or join a hosted workspace to write with your team. Your published documentation remains independent of Studio.
 
@@ -97,6 +97,14 @@ Responses appear progressively. Use **Stop** to interrupt a response and subsequ
 Give a conversation a name to keep its private history, and leave **Restore saved conversation** checked to resume it. Use another name for a fresh conversation. Optional local providers use an existing Ollama, LM Studio or llama.cpp service; no model download is required merely to open Studio.
 
 ## Install and update Studio {#updates}
+
+### Choose the installation folder {#installation-folder}
+
+Windows setup proposes `%LOCALAPPDATA%/Programs/CyDoc Studio`; the Linux `.run` proposes `~/.local/opt/CyDoc Studio`. Choose another empty folder in the installer if preferred, with the required write permissions. The `.deb` uses its fixed APT-managed program location; choose `.run` for a custom location. Shortcuts and uninstallation use the product name **CyDoc Studio**.
+
+Earlier packages proposed `CyDocStudio-CyInstaller`. Correcting the default does not move those installations. You can keep their current folder and continue updating normally. To change it, close Studio, back up its per-user data and external projects, uninstall while retaining configuration/data/user files, then install the corrected setup into the empty folder you chose. Reopen and check the same projects/settings. Do not rename the installed folder or alter its receipt. If the proposed destination already contains another installation or files, back them up and use its supported uninstaller first.
+
+### Update the installed copy
 
 Studio 0.2.1 includes CyInstaller setup and an **Updates** tab. Close Studio before running the offline setup into an empty installation folder. Existing installed projects, job outputs and browser drafts retain their data locations. Installed and autonomous portable copies use distinct data folders; switching between them requires an explicit copy of your private data. Preferences from older installations are copied into the existing data folder's `config/` subdirectory; their old copies remain available.
 

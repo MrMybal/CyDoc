@@ -4,6 +4,8 @@ These are Studio application versions. Reader and installer engine versions are 
 The entries describe application changes; distribution metadata states the verification policy of each release.
 
 ## [0.2.1] - 2026-11-29
+
+- Packaging correction: default program folder is `CyDoc Studio`, with a custom location still available. Existing installations stay in place; the supported retained-data reinstall is documented. Application binaries and version are reused unchanged.
 <!-- cyinstaller: severity=recommended -->
 
 ### Added

@@ -13,6 +13,7 @@ def main():
     parser.add_argument('--engine-dir',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--previous',type=Path)
+    parser.add_argument('--reuse-payload',action='store_true',help='Package an already prepared payload without refreshing repository outputs or rebuilding the application.')
     args=parser.parse_args()
     repo=Path(__file__).resolve().parents[2]
     payload=args.payload.resolve(strict=True);engines=args.engine_dir.resolve(strict=True);output=args.out.resolve()
@@ -28,7 +29,8 @@ def main():
         parser.error('An Ed25519 release cannot downgrade trust. Use the documented retained-data reinstall migration.')
     environment=dict(os.environ)
     for name in ('CYINSTALLER_SIGNING_KEY','CYINSTALLER_SIGNING_KEY_FILE','CYINSTALLER_ROTATE_FROM_KEY'):environment.pop(name,None)
-    subprocess.run([sys.executable,str(repo/'studio/desktop/prepare_package.py'),str(payload),'--refresh'],env=environment,check=True)
+    if not args.reuse_payload:
+        subprocess.run([sys.executable,str(repo/'studio/desktop/prepare_package.py'),str(payload),'--refresh'],env=environment,check=True)
     subprocess.run([str(engine),'manifest','validate',str(manifest)],env=environment,check=True)
     command=[str(engine),'release','--manifest',str(manifest),'--changelog',str(repo/'CHANGELOG.md'),'--app-dir',str(payload),
              '--version',version,'--platform','win-x64' if windows else 'linux-x64','--out',str(output)]

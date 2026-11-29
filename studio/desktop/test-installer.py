@@ -52,7 +52,7 @@ def main():
         environment.pop(key, None)
     environment.update(CYI_SANDBOX=str(sandbox), CYI_RELEASES_DIR=str(releases),
                        LOCALAPPDATA=str(sandbox/'LocalAppData'), APPDATA=str(sandbox/'AppData'))
-    installed = sandbox/'LocalAppData/Programs/CyDocStudio-CyInstaller'
+    installed = sandbox/'LocalAppData/Programs/CyDoc Studio'
     profile = sandbox/'LocalAppData/CyDocStudio'
     state = sandbox/'LocalAppData/CyInstaller/apps'/APP_ID
     feed = releases/'MrMybal/CyDoc'

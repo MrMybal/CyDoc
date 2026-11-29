@@ -88,6 +88,8 @@ def main():
     run(engine,['--json','--no-elevate','uninstall','--app',app,'--clean','--keep','config,data','--yes'])
     checked('explicit uninstall keeps project files and job output',all(digest(Path(path))==value for path,value in retained.items()))
     run(release/'CyDocStudio-0.2.1-linux-x64-setup.run',['--lang','fr','--capture-dir',work/'new-setup-captures'])
+    installed=Path(receipt()['install_dir'])
+    assert installed==home/'.local/opt/CyDoc Studio'
     health=work/'new-health.json';log=(work/'new-native.log').open('w')
     native=subprocess.Popen([str(installed/'CyDocStudio'),'--health-report',str(health),'--exit-after','20'],env=env,stdout=log,stderr=log)
     try:

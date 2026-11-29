@@ -16,6 +16,8 @@ def main():
     parser.add_argument('--release',type=Path,required=True)
     parser.add_argument('--work',type=Path,required=True)
     parser.add_argument('--worker',action='store_true',help=argparse.SUPPRESS)
+    parser.add_argument('--directories-only',action='store_true',help='Validate default/custom destinations and retained-data reinstall.')
+    parser.add_argument('--previous-release',type=Path)
     parser.add_argument('--portable-only',action='store_true',help='Run portable lifecycle checks on this private desktop.')
     parser.add_argument('--resume-setup',action='store_true',help='Reuse a completed setup from this same test directory.')
     args=parser.parse_args()
@@ -42,7 +44,7 @@ def main():
             startup=subprocess.STARTUPINFO();startup.lpDesktop='winsta0\\'+desktop_name
             environment=dict(os.environ,CYDOC_PRIVATE_DESKTOP=desktop_name)
             with work.with_suffix('.worker.log').open('w',encoding='utf-8') as log:
-                result=subprocess.run([sys.executable,__file__,'--release',str(release),'--work',str(work),'--worker',*(['--resume-setup'] if args.resume_setup else []),*(['--portable-only'] if args.portable_only else [])],
+                result=subprocess.run([sys.executable,__file__,'--release',str(release),'--work',str(work),'--worker',*(['--resume-setup'] if args.resume_setup else []),*(['--portable-only'] if args.portable_only else []),*(['--directories-only','--previous-release',str(args.previous_release)] if args.directories_only else [])],
                                       env=environment,startupinfo=startup,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW)
             print('Private desktop worker exit: '+str(result.returncode),flush=True)
             raise SystemExit(result.returncode)
@@ -61,13 +63,19 @@ def main():
     try:assert name(input_desktop)!=expected,'Never run on the input desktop.'
     finally:user.CloseDesktop(input_desktop)
     os.environ['CYDOC_PRIVATE_DESKTOP_VALIDATED']='1'
+    if args.directories_only:
+        import runpy
+        assert args.previous_release and not args.portable_only
+        script=Path(__file__).with_name('test-install-directories.py')
+        sys.argv=[str(script),'--release',str(release),'--previous-release',str(args.previous_release.resolve(strict=True)),'--work',str(work),'--worker']
+        runpy.run_path(str(script),run_name='__main__');return
     if args.portable_only:
         import runpy
         script=Path(__file__).with_name('test-portable-release.py')
         sys.argv=[str(script),'--release',str(release),'--work',str(work),'--worker']
         runpy.run_path(str(script),run_name='__main__');return
     work.mkdir(parents=True,exist_ok=args.resume_setup)
-    sandbox=work/'sandbox';installed=sandbox/'LocalAppData/Programs/CyDocStudio-CyInstaller';profile=sandbox/'LocalAppData/CyDocStudio'
+    sandbox=work/'sandbox';installed=sandbox/'LocalAppData/Programs/CyDoc Studio';profile=sandbox/'LocalAppData/CyDocStudio'
     environment=dict(os.environ,CYI_SANDBOX=str(sandbox),LOCALAPPDATA=str(sandbox/'LocalAppData'),APPDATA=str(sandbox/'AppData'))
     for key in ('CYI_RELEASES_DIR','CYI_CAPTURE_LAUNCH','CYI_TEST_FAIL','CYDOC_CYMCP_HOST','CYDOC_STUDIO_ORIGIN','CYDOC_STUDIO_TOKEN'):
         environment.pop(key,None)

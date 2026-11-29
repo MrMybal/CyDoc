@@ -16,6 +16,13 @@ The new `.deb` is a distinct machine package installation; it retains normal per
 
 Old raw portable ZIPs used the same per-user data folder as installed copies. The new `*-portable.zip` is autonomous: its local `UserData/` contains settings, jobs, workspace, logs and browser profile. Close both copies and explicitly copy existing private data into the new `UserData/` if desired; keep the original backup. Moving a whole new portable folder does not move or alter an installation or another portable copy. `*-portable-payload.zip` is an updater asset, not the user download.
 
+
+### Correcting an existing installation folder
+
+Windows setup proposes `%LOCALAPPDATA%/Programs/CyDoc Studio`; the Linux `.run` proposes `~/.local/opt/CyDoc Studio`. Choose another empty folder in the installer if preferred, with the required write permissions. The `.deb` uses its fixed APT-managed program location; choose `.run` for a custom location. Shortcuts and uninstallation use the product name **CyDoc Studio**.
+
+Earlier packages proposed `CyDocStudio-CyInstaller`. Correcting the default does not move those installations. You can keep their current folder and continue updating normally. To change it, close Studio, back up its per-user data and external projects, uninstall while retaining configuration/data/user files, then install the corrected setup into the empty folder you chose. Reopen and check the same projects/settings. Do not rename the installed folder or alter its receipt. If the proposed destination already contains another installation or files, back them up and use its supported uninstaller first.
+
 ## Français
 
 L’identifiant permanent reste `mrmybal.cydocstudio`. Les chemins installés de configuration, tâches, projets et profil du navigateur sont conservés. Studio 0.2.1 utilise explicitement `signing.mode: github` : dépôt GitHub public configuré, HTTPS et SHA-256, sans clé de signature ni signature cryptographique des mises à jour.
@@ -29,3 +36,9 @@ Une installation Studio 0.2.0 a adopté Ed25519. Son updater doit refuser les m�
 Le `.deb` est une installation machine distincte ; les données utilisateur suivent les chemins XDG habituels. APT installe le fichier `.deb` local vérifié ; aucun dépôt APT éditeur n’est ajouté. Ne convertissez pas silencieusement une installation `.run` en paquet `.deb`.
 
 Les anciens ZIP portables bruts utilisaient le dossier de données global par utilisateur. Le nouveau `*-portable.zip` conserve ses données dans son propre `UserData/`. Fermez les deux copies avant une copie explicite des anciennes données vers ce dossier et gardez la sauvegarde. Déplacez ensuite tout le dossier portable. Le fichier `*-portable-payload.zip` est réservé à l’updater.
+
+### Corriger le dossier d’une installation existante
+
+Le setup Windows propose `%LOCALAPPDATA%/Programs/CyDoc Studio` ; le `.run` Linux propose `~/.local/opt/CyDoc Studio`. Vous pouvez choisir un autre dossier vide dans l’installeur, avec les droits d’écriture nécessaires. Le `.deb` utilise son emplacement de programme fixe géré par APT ; choisissez le `.run` pour un emplacement personnalisé. Les raccourcis et la désinstallation utilisent le nom **CyDoc Studio**.
+
+Les premiers paquets proposaient `CyDocStudio-CyInstaller`. Corriger la valeur par défaut ne déplace pas ces installations. Vous pouvez conserver leur dossier et continuer les mises à jour normalement. Pour en changer, fermez Studio, sauvegardez les données personnelles et les projets externes, désinstallez en conservant configuration/données/fichiers utilisateur, puis installez le setup corrigé dans le dossier vide choisi. Rouvrez et vérifiez les mêmes projets et paramètres. Ne renommez pas le dossier installé et ne modifiez pas son reçu. Si la destination proposée contient une autre installation ou des fichiers, sauvegardez-les et utilisez d’abord sa procédure de désinstallation prise en charge.
