@@ -40,6 +40,8 @@ def main():
     parser.add_argument('--resume-log', type=Path, help='Original captured PASS log for --resume-after-update.')
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[2]
+    if json.loads((repo/'.cyinstaller/cyinstaller.json').read_text('utf-8')).get('signing',{}).get('mode')=='github':
+        parser.error('This legacy Ed25519 fixture is disabled for GitHub mode. Use the private native GitHub-mode fixtures.')
     work, payload, engine = args.work.resolve(), args.payload.resolve(), args.engine.resolve()
     assert work.is_relative_to(repo/'.tmp') and work.exists()==args.resume_after_update, 'Use a fresh fixture directory, or explicitly resume its recorded update.'
     assert not (payload/'_cyinstall').exists() and (payload/'CyDocStudio.exe').is_file()

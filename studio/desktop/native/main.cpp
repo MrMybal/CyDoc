@@ -32,7 +32,14 @@ static int run(const std::vector<std::string>& arguments) {
         }
         Host host;
         if (args.contains("--probe")) {
+            // A cold Windows process can spend more than the SDK's discovery-sweep
+            // budget initializing its transport. This explicit single-endpoint
+            // diagnostic still has a bounded deadline.
+#ifdef _WIN32
+            auto value = probe_local_mcp(args["--probe"], {}, std::chrono::seconds(15));
+#else
             auto value = probe_local_mcp(args["--probe"]);
+#endif
             std::cout << Json{{"name", value.name}, {"version", value.version}, {"advertised", value.advertised}, {"status", value.status == LocalMcpStatus::active ? "active" : value.status == LocalMcpStatus::authentication_required ? "authentication_required" : "unverified"}}.dump() << '\n'; return 0;
         }
         if (args.contains("--discover")) {

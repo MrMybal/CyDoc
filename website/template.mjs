@@ -6,8 +6,8 @@ const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-
 const outward = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
 const github = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.4a2.9 2.9 0 0 0-.8-2.3c2.7-.3 5.6-1.3 5.6-6A4.7 4.7 0 0 0 18.5 6a4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6 0C6.6 2.5 5.6 2.8 5.6 2.8A4.3 4.3 0 0 0 5.5 6a4.7 4.7 0 0 0-1.3 3.6c0 4.7 2.9 5.7 5.6 6a2.9 2.9 0 0 0-.8 2.3v3.4"/></svg>';
 const repository = 'https://github.com/MrMybal/CyDoc';
-export const release = `${repository}/releases/tag/studio-v0.1.2`;
-const archive = `${repository}/releases/download/studio-v0.1.2/CyDocStudio-0.1.2-windows-x64.zip`;
+export const release = `${repository}/releases/tag/v0.2.1`;
+const archive = `${repository}/releases/download/v0.2.1/CyDocStudio-0.2.1-win-x64-setup.exe`;
 const logo = '__APPLICATION_LOGO__';
 const manual = (id, key, className = 'text-link') => `<a class="${className}" data-doc="${id}" href="./manual/Documentation.html#/en/${id.replace('#', '/')}"><span data-i18n="${key}">${t(key)}</span>${arrow}</a>`;
 const shot = (name, alt, caption, { priority = false, localized = false } = {}) => `<figure class="screen"><button class="shot" type="button" data-shot data-caption="${caption}" aria-label="${t('lightbox.open')}: ${t(caption)}"><img src="./assets/screenshots/${name}.webp" ${localized ? 'data-localized-shot' : ''} data-i18n-alt="${alt}" alt="${t(alt)}" width="${name.startsWith('reader-') ? 1425 : 1440}" height="${name.startsWith('reader-') ? 891 : 900}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></button><figcaption><span data-i18n="${caption}">${t(caption)}</span>${outward}</figcaption></figure>`;
@@ -102,7 +102,7 @@ export function renderPage() {
 
 <section id="download" class="download section wrap" aria-labelledby="download-title">${text('p', 'download.kicker', 'class="eyebrow"')}${text('h2', 'download.title', 'id="download-title"')}${text('p', 'download.body')}
   <div class="download-actions"><a class="button primary" href="${archive}"><span data-i18n="download.windows">${t('download.windows')}</span>${arrow}</a><a class="button secondary" href="${repository}">${github}<span data-i18n="download.source">${t('download.source')}</span></a></div>
-  ${text('p', 'download.note', 'class="fineprint"')}<a class="checksum" href="${repository}/releases/download/studio-v0.1.2/SHA256SUMS.txt" data-i18n="download.checksum">${t('download.checksum')}</a>
+  ${text('p', 'download.note', 'class="fineprint"')}<a class="checksum" href="${repository}/releases/download/v0.2.1/SHA256SUMS.txt" data-i18n="download.checksum">${t('download.checksum')}</a>
   <div class="web-note">${text('p', 'download.web')}${manual('studio#collaborate', 'download.web.link')}</div>
 </section>
 </main>

@@ -2,15 +2,19 @@
 
 [Back to README](README.md) · [Français](VERSION.fr.md)
 
-**Reader library: 0.2.0 · Studio: 0.2.0**<br>
+**Reader library: 0.2.0 · Studio: 0.2.1**<br>
 **Stage: IN DEVELOPMENT**<br>
 **Native editor packages: Windows x64 and Linux x64 (X11)**
 
-CyDoc is an early implementation. Studio 0.2.0 provides Windows and Linux CyInstaller setups; that publication does not establish production maturity for every integration. Review the documented limits before depending on a target runtime.
+CyDoc is an early implementation. Studio 0.2.1 provides Windows and Linux CyInstaller distributions; publication does not establish production maturity for every integration. Review the documented limits before depending on a target runtime.
+
+## Studio 0.2.1 — autonomous portable and GitHub verification
+
+Windows setups, Linux `.run`/`.deb` and autonomous portable copies with local private data. Verification uses GitHub, HTTPS and SHA-256 without update signatures. An installed 0.2.0 copy that adopted Ed25519 requires the retained-data reinstall described in the [migration guide](https://github.com/MrMybal/CyDoc/blob/main/.cyinstaller/MIGRATION.md).
 
 ## Studio 0.2.0 — Windows installers and native Linux
 
-The native shell and embedded assistant support Linux X11 alongside Windows. Ubuntu 24.04 x64 is the Linux validation target, with an X11 display and OpenGL 3.3. Linux user data follows XDG paths, update signals use the durable-save close handshake, and the assistant's connection form has visible borders and labels above its fields. [Offline setups, online bootstraps and portable payloads](https://github.com/MrMybal/CyDoc/releases/tag/v0.2.0) include signed update metadata and SHA-256 checksums. The 0.1.3–0.1.5 changes below are included in 0.2.0.
+The native shell and embedded assistant added Linux X11 alongside Windows. Ubuntu 24.04 x64 is the Linux validation target, with an X11 display and OpenGL 3.3. Linux user data follows XDG paths, update signals use the durable-save close handshake, and the assistant's connection form has visible borders and labels above its fields. The historical 0.2.0 release used signed update metadata; its [public trust records and checksums](https://github.com/MrMybal/CyDoc/blob/main/.cyinstaller/legacy/0.2.0/README.md) are retained. The 0.1.3–0.1.5 changes below were included in 0.2.0.
 
 ## Studio 0.1.5 sources — shared language preference
 
@@ -22,7 +26,7 @@ Opening an unchanged page now receives a durable save acknowledgement. Concurren
 
 ## Studio 0.1.3 sources — assistant and managed installation
 
-The current sources replace the previous automation runtime with CyMCPSDK 0.7.5, revision `35d2d4f`. They add the native Assistant tab, shared chat/CLI/MCP operations and public local discovery. CyInstaller 0.1.0 provides signed setup, managed updates, startup confirmation and rollback. The editor waits for saved work before closing for an update. Existing projects, jobs and browser drafts retain their locations; preference files are copied into `config/` while their originals remain available. These changes are not included in the published Studio 0.1.2 portable download. Local release generation does not publish an online update.
+The current sources replace the previous automation runtime with CyMCPSDK 0.7.5, revision `35d2d4f`. They add the native Assistant tab, shared chat/CLI/MCP operations and public local discovery. CyInstaller 0.1.0 provides setup with signed update metadata, managed updates, startup confirmation and rollback. The editor waits for saved work before closing for an update. Existing projects, jobs and browser drafts retain their locations; preference files are copied into `config/` while their originals remain available. These changes are not included in the published Studio 0.1.2 portable download. Local release generation does not publish an online update.
 
 ## Studio 0.1.2
 
@@ -33,7 +37,7 @@ The current sources replace the previous automation runtime with CyMCPSDK 0.7.5,
 - Six shared themes and JavaScript/Python SDKs with 22 MCP operations.
 - Complete English/French static export with the separate DocAI.md sidecar.
 
-[Download and official release notes](https://github.com/MrMybal/CyDoc/releases/tag/studio-v0.1.2) · [SHA-256 checksums](https://github.com/MrMybal/CyDoc/releases/download/studio-v0.1.2/SHA256SUMS.txt)
+[Historical Studio 0.1.2 source tag](https://github.com/MrMybal/CyDoc/tree/studio-v0.1.2) · [Current downloads](https://github.com/MrMybal/CyDoc/releases/latest)
 
 ## Reader library 0.2.0
 

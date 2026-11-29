@@ -1,15 +1,15 @@
 # Evidence for the CyDoc README example
 
-Checked on 7 November 2026. This file supports maintainers and agents; it is not part of the example's human README or exported manual.
+Checked on 29 November 2026. This file supports maintainers and agents; it is not part of the example's human README or exported manual.
 
 | Information | Evidence |
 | --- | --- |
-| Reader library 0.1.0, MIT, Node.js 22+ | [package.json](../../package.json), [project license](../../LICENSE), [project README](../../README.md) |
-| Studio 0.1.2 and editor packages | [studio/package.json](https://github.com/MrMybal/CyDoc/blob/main/studio/package.json), [component notices](https://github.com/MrMybal/CyDoc/blob/main/studio/LICENCES.md) |
-| Published Windows download | [Studio 0.1.2 release](https://github.com/MrMybal/CyDoc/releases/tag/studio-v0.1.2), read through the GitHub API; asset `CyDocStudio-0.1.2-windows-x64.zip` and `SHA256SUMS.txt` |
+| Reader library 0.2.0, MIT, Node.js 22+ | [package.json](../../package.json), [project license](../../LICENSE), [project README](../../README.md) |
+| Studio 0.2.1 and editor packages | [studio/package.json](https://github.com/MrMybal/CyDoc/blob/main/studio/package.json), [component notices](https://github.com/MrMybal/CyDoc/blob/main/studio/LICENCES.md) |
+| Windows/Linux distributions | [Studio 0.2.1 release](https://github.com/MrMybal/CyDoc/releases/tag/v0.2.1), verified native local candidates; publication requires GitHub API verification; asset `CyDocStudio-0.2.1-win-x64-portable.zip` and `SHA256SUMS.txt` |
 | Stage | The project README describes the first reader foundation, unpublished npm package and remaining target validation. The showcase says “In development”. The release's non-prerelease flag is retained as release metadata and is not used to claim product stability. |
 | Reader and module features | [project README](../../README.md), [API guidance](../API.md), [authoring guidance](../AUTHORING.md) |
-| Release contents and limitations | Published Studio 0.1.2 release notes, [Studio guide](https://github.com/MrMybal/CyDoc/blob/main/studio/README.md), [project README](../../README.md) |
+| Release contents and limitations | Published Studio 0.2.1 release notes, [Studio guide](https://github.com/MrMybal/CyDoc/blob/main/studio/README.md), [project README](../../README.md) |
 | Logo | Byte-for-byte copy of the user-supplied `assets/branding/cydoc-logo-v1.png`; no new logo or wordmark was invented. |
 | Screenshots | Byte-for-byte copies of the checkout's `website/assets/screenshots/reader-guide.webp` and `studio-visual.webp`, captured from the actual reader and isolated editable CyDoc example. |
 | Optional example author credit | Explicit attribution requested for this author's application examples in the originating task. The reusable convention and DocAI.md do not require this name or any author credit. |

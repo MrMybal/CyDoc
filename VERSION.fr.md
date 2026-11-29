@@ -2,15 +2,19 @@
 
 [Retour au README](README.fr.md) · [English](VERSION.md)
 
-**Bibliothèque du lecteur : 0.2.0 · Studio : 0.2.0**<br>
+**Bibliothèque du lecteur : 0.2.0 · Studio : 0.2.1**<br>
 **Statut : EN DÉVELOPPEMENT**<br>
 **Paquets natifs de l’éditeur : Windows x64 et Linux x64 (X11)**
 
-CyDoc est une première implémentation. Studio 0.2.0 fournit des installeurs CyInstaller Windows et Linux ; cette publication ne garantit pas la maturité de toutes les intégrations. Consultez les limites documentées avant de dépendre d’un environnement cible.
+CyDoc est une première implémentation. Studio 0.2.1 fournit des distributions CyInstaller Windows et Linux ; la publication ne garantit pas la maturité de toutes les intégrations. Consultez les limites documentées avant de dépendre d’un environnement cible.
+
+## Studio 0.2.1 — portables autonomes et mode GitHub
+
+Installeurs Windows, Linux `.run`/`.deb` et portables autonomes avec données locales. La vérification utilise GitHub, HTTPS et SHA-256, sans signature des mises à jour. Une installation 0.2.0 ayant adopté Ed25519 nécessite la réinstallation avec conservation des données décrite dans le [guide de migration](https://github.com/MrMybal/CyDoc/blob/main/.cyinstaller/MIGRATION.md).
 
 ## Studio 0.2.0 — installeurs Windows et Linux natif
 
-Le shell natif et l’assistant intégré prennent en charge Linux X11 en plus de Windows. Ubuntu 24.04 x64 est la cible de validation Linux, avec un affichage X11 et OpenGL 3.3. Les données suivent les chemins XDG, les signaux de mise à jour utilisent la confirmation de sauvegarde avant fermeture, et le formulaire de connexion de l’assistant affiche des bordures visibles et des libellés au-dessus des champs. Les [installeurs hors ligne, bootstraps en ligne et paquets portables](https://github.com/MrMybal/CyDoc/releases/tag/v0.2.0) sont accompagnés du manifeste de mise à jour signé et des sommes SHA-256. Les changements 0.1.3 à 0.1.5 ci-dessous sont inclus dans 0.2.0.
+Le shell natif et l’assistant intégré ont ajouté Linux X11 à Windows. Ubuntu 24.04 x64 est la cible de validation Linux, avec un affichage X11 et OpenGL 3.3. Les données suivent les chemins XDG, les signaux de mise à jour utilisent la confirmation de sauvegarde avant fermeture, et le formulaire de connexion de l’assistant affiche des bordures visibles et des libellés au-dessus des champs. La release historique 0.2.0 utilisait des métadonnées signées ; ses [preuves publiques de confiance et empreintes](https://github.com/MrMybal/CyDoc/blob/main/.cyinstaller/legacy/0.2.0/README.md) sont conservées. Les changements 0.1.3 à 0.1.5 ci-dessous étaient inclus dans 0.2.0.
 
 ## Sources Studio 0.1.5 — langue de l’interface partagée
 
@@ -22,7 +26,7 @@ Une page ouverte sans modification reçoit désormais un accusé de sauvegarde d
 
 ## Sources Studio 0.1.3 — assistant et installation gérée
 
-Les sources actuelles remplacent le précédent moteur d’automatisation par CyMCPSDK 0.7.5, révision `35d2d4f`. Elles ajoutent l’onglet Assistant natif, des opérations communes au chat, au CLI et à MCP, ainsi que l’annonce locale publique. CyInstaller 0.1.0 fournit le setup signé, les mises à jour gérées, la confirmation du démarrage et le retour arrière. L’éditeur attend la sauvegarde du travail avant de fermer pour une mise à jour. Les projets, tâches et brouillons du navigateur conservent leurs emplacements ; les préférences sont copiées dans `config/` en conservant leurs originaux. Ces changements ne sont pas inclus dans le téléchargement portable publié Studio 0.1.2. La génération locale d’une release ne publie pas de mise à jour en ligne.
+Les sources actuelles remplacent le précédent moteur d’automatisation par CyMCPSDK 0.7.5, révision `35d2d4f`. Elles ajoutent l’onglet Assistant natif, des opérations communes au chat, au CLI et à MCP, ainsi que l’annonce locale publique. CyInstaller 0.1.0 fournit le setup avec des métadonnées de mise à jour signées, les mises à jour gérées, la confirmation du démarrage et le retour arrière. L’éditeur attend la sauvegarde du travail avant de fermer pour une mise à jour. Les projets, tâches et brouillons du navigateur conservent leurs emplacements ; les préférences sont copiées dans `config/` en conservant leurs originaux. Ces changements ne sont pas inclus dans le téléchargement portable publié Studio 0.1.2. La génération locale d’une release ne publie pas de mise à jour en ligne.
 
 ## Studio 0.1.2
 
@@ -33,7 +37,7 @@ Les sources actuelles remplacent le précédent moteur d’automatisation par Cy
 - Six thèmes partagés, SDK JavaScript/Python et 22 opérations MCP.
 - Export statique anglais/français complet, avec le fichier DocAI.md séparé.
 
-[Téléchargement et notes officielles](https://github.com/MrMybal/CyDoc/releases/tag/studio-v0.1.2) · [Sommes SHA-256](https://github.com/MrMybal/CyDoc/releases/download/studio-v0.1.2/SHA256SUMS.txt)
+[Tag des sources historiques Studio 0.1.2](https://github.com/MrMybal/CyDoc/tree/studio-v0.1.2) · [Téléchargements actuels](https://github.com/MrMybal/CyDoc/releases/latest)
 
 ## Bibliothèque du lecteur 0.2.0
 

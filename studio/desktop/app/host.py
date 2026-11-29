@@ -76,6 +76,23 @@ class Jobs:
         self.jobs = {key: json.loads(value) for key, value in self.db.execute("SELECT id,value FROM records WHERE kind='jobs'")}
         self.cancellations = {}
         for job in self.jobs.values():
+            # A complete portable folder can move. Rebind only existing private job
+            # workspaces and output-file references; external project paths stay intact.
+            old = Path(job['workspace']) if job.get('workspace') else None
+            if old and 'Workspaces' in old.parts:
+                suffix = old.parts[len(old.parts)-1-old.parts[::-1].index('Workspaces'):]
+                moved = self.root.joinpath(*suffix)
+                if moved != old and moved.is_dir() and moved.resolve().is_relative_to(self.root):
+                    job['workspace'] = str(moved)
+                    def relocate_output(value):
+                        if not isinstance(value, dict):return
+                        for key, item in value.items():
+                            if key == 'file' and isinstance(item, str) and Path(item).is_relative_to(old):
+                                target = moved/Path(item).relative_to(old)
+                                if target.resolve().is_relative_to(self.root):value[key] = str(target)
+                            elif isinstance(item, dict):relocate_output(item)
+                    relocate_output(job.get('outputs'))
+                    self.save(job)
             if job['state'] not in TERMINAL:
                 job.update(state='Failed', finishedAt=now(), error={'code': 'Interrupted', 'message': 'The previous host stopped before completion; this job was not replayed.'})
                 self.save(job)

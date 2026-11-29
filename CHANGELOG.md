@@ -1,7 +1,23 @@
 # CyDoc Studio changelog
 
 These are Studio application versions. Reader and installer engine versions are independent.
-The entries describe source builds; signed release assets are published separately.
+The entries describe application changes; distribution metadata states the verification policy of each release.
+
+## [0.2.1] - 2026-11-29
+<!-- cyinstaller: severity=recommended -->
+
+### Added
+- Autonomous Windows/Linux portable archives with copy-local private data and updater.
+- Native Debian/Ubuntu package with GitHub updates through verified local APT installation, without a publisher APT repository.
+- Explicit retained-data reinstall migration from Ed25519 Studio 0.2.0 to GitHub-only verification.
+
+### Changed
+- Use the latest published compatible CyInstaller engine in explicit GitHub mode, HTTPS and SHA-256, without signing keys or update signatures.
+- Portable updates and startup confirmation use the engine of that exact copy; relaunch arguments follow native platform quoting.
+
+### Fixed
+- Managed project pages remain readable and editable after moving a portable workspace; attached application folders retain their external locations.
+- Bound the native Windows loopback HTTP worker pools to reduce startup thread creation on many-core machines.
 
 ## [0.2.0] - 2026-11-27
 <!-- cyinstaller: severity=recommended -->

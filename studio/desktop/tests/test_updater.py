@@ -88,7 +88,11 @@ def test_recovery_and_update_windows_use_the_actual_host_pid_without_quitting(tm
         service.window=None
         service.relaunch_arguments=['--data','D:/My docs/Préférences','--origin','https://studio.example.com']
         assert service.open_window()
-        assert calls[-1][0][-2:]==['--relaunch-args',subprocess.list2cmdline(service.relaunch_arguments)]
+        assert calls[-1][0][-2]=='--relaunch-args'
+        if os.name=='nt':assert calls[-1][0][-1]==subprocess.list2cmdline(service.relaunch_arguments)
+        else:
+            import shlex
+            assert shlex.split(calls[-1][0][-1])==service.relaunch_arguments
     finally:service.close()
 
 

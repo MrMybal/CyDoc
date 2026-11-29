@@ -12,8 +12,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Application license</sub><br><a href="../../../LICENSE"><strong>MIT</strong></a></p>
-      <p><sub>Versions</sub><br><a href="VERSION.md"><strong>Reader 0.2.0</strong><br><strong>Studio 0.1.2</strong></a><br><strong>IN DEVELOPMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyDoc/releases/download/studio-v0.1.2/CyDocStudio-0.1.2-windows-x64.zip"><strong>Download Studio</strong></a><br><sub>Windows x64 · portable</sub></p>
+      <p><sub>Versions</sub><br><a href="VERSION.md"><strong>Reader 0.2.0</strong><br><strong>Studio 0.2.1</strong></a><br><strong>IN DEVELOPMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyDoc/releases/download/v0.2.1/CyDocStudio-0.2.1-win-x64-portable.zip"><strong>Download Studio</strong></a><br><sub>Windows x64 · Linux x64 (X11)</sub></p>
     </td>
   </tr>
 </table>
@@ -23,9 +23,9 @@
 
 A modular documentation library for application and plug-in developers. Write illustrated manuals, open the right explanation from your application and ship a searchable reader that works directly from local files. The optional **CyDoc Studio** editor adds visual and Markdown authoring.
 
-> **IN DEVELOPMENT · Reader 0.2.0 · Studio 0.1.2**
+> **IN DEVELOPMENT · Reader 0.2.0 · Studio 0.2.1**
 >
-> This is an early implementation with a published Windows editor. Native integrations and media compatibility still need target validation. Read the [version notes and known limitations](VERSION.md).
+> This is an early implementation with a Windows and Linux editor. Native integrations and media compatibility still need target validation. Read the [version notes and known limitations](VERSION.md).
 
 [![The CyDoc reader with a page tree, a quickstart guide and a page outline](assets/reader.webp)](assets/reader.webp)
 
@@ -48,17 +48,17 @@ Studio provides visual/Markdown editing, a page tree, media import, page propert
 
 ---
 
-The source build now uses CyMCPSDK 0.7.5 for its integrated assistant and local automation. The published Studio 0.1.2 download predates this migration.
+Studio 0.2.1 uses CyMCPSDK 0.7.5 for its integrated assistant and local automation. CyInstaller manages installed and autonomous portable copies; portable data stays in `UserData/`.
 
 ## Installation
 
 ### Use the Windows editor
 
-1. [Download CyDoc Studio 0.1.2 for Windows x64](https://github.com/MrMybal/CyDoc/releases/download/studio-v0.1.2/CyDocStudio-0.1.2-windows-x64.zip).
-2. Extract the complete archive and start `CyDocStudio.exe`. Keep `app/`, `runtime/` and `LICENCES/` beside it.
+1. [Download CyDoc Studio 0.2.1 for Windows x64](https://github.com/MrMybal/CyDoc/releases/download/v0.2.1/CyDocStudio-0.2.1-win-x64-portable.zip).
+2. Extract the complete archive and start `CyDocStudio.exe`. Keep the complete folder, including `_cyinstall/` and `UserData/`, together.
 3. Choose **Open the CyDoc example**, or create a local project. Local use requires no account.
 
-The application is portable. Its runtimes are bundled. [Release notes and checksums](https://github.com/MrMybal/CyDoc/releases/tag/studio-v0.1.2) accompany the ZIP. The current Windows Python/CEF bridge runs without the CEF process sandbox; open trusted projects.
+Windows setup, Linux `.run`/`.deb` and Linux autonomous portable packages are also available on the release page. Runtimes are bundled. Installed 0.2.0 copies require the [retained-data migration](https://github.com/MrMybal/CyDoc/blob/main/.cyinstaller/MIGRATION.md). [Release notes and checksums](https://github.com/MrMybal/CyDoc/releases/tag/v0.2.1) accompany the ZIP. The current Windows Python/CEF bridge runs without the CEF process sandbox; open trusted projects.
 
 ### Use the library or browser editor
 

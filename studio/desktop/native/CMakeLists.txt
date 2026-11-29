@@ -11,6 +11,13 @@ set(CYMCP_BUILD_CHAT_APP OFF CACHE BOOL "" FORCE)
 set(CYMCP_BUILD_CHAT_UI ON CACHE BOOL "" FORCE)
 set(CYMCP_BUILD_TESTS ON CACHE BOOL "" FORCE)
 add_subdirectory("${CYDOC_CYMCP_SOURCE_DIR}" sdk)
+if(WIN32)
+  # Bound the native loopback HTTP pools on many-core Windows hosts. httplib
+  # otherwise starts hardware_concurrency()-1 workers for each server, before
+  # it can serve its first request. Propagate one consistent header setting to
+  # the HTTP library, its consumers and the unchanged SDK integration tests.
+  target_compile_definitions(cymcp_http PUBLIC CPPHTTPLIB_THREAD_POOL_COUNT=8)
+endif()
 if(NOT CyMCPSDK_VERSION VERSION_EQUAL "0.7.5")
   # Subdirectory project versions are scoped; inspect the public version contract too.
   file(STRINGS "${CYDOC_CYMCP_SOURCE_DIR}/include/cymcp/core.hpp" sdk_version REGEX "version = .0.7.5.")

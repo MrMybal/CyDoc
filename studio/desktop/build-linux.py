@@ -133,18 +133,11 @@ def main():
     shutil.copytree(installer/'licenses', notices/'CyInstaller/third-party')
     shutil.copy2(installer/'LICENSE', notices/'CyInstaller/LICENSE.txt')
     run([args.python, repo/'studio/desktop/collect_notices.py', notices/'Python-components', runtime])
-    run([args.python, repo/'studio/desktop/prepare_package.py', output])
+    run([args.python, repo/'studio/desktop/prepare_package.py', output, '--refresh'])
     (output/'assets').mkdir();shutil.copy2(repo/'assets/branding/cydoc-logo-v1.png', output/'assets/cydoc.png')
     launcher = output/'CyDocStudio'
     launcher.write_text('#!/bin/sh\nset -eu\nroot=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\nexec "$root/runtime/desktop/CyDocStudioRuntime" "$@"\n')
     launcher.chmod(0o755)
-    (output/'README.md').write_text('# CyDoc Studio for Linux x64\n\nStart `./CyDocStudio`. Keep `app/`, `runtime/`, `assets/` and `LICENCES/` beside it.\n\n'
-        'Requires an X11 display (or XWayland), OpenGL 3.3, GTK 3, libcurl and GLFW 3. Ubuntu 24.04 x64 is the validation target; other distributions need their own checks. '
-        'This CEF integration currently runs without its process sandbox.\n\n'
-        'Local editing needs no account. Data defaults to `$XDG_DATA_HOME/CyDocStudio` or `~/.local/share/CyDocStudio`; `--data PATH` selects another private directory. '
-        'Editor, Documentation, Assistant, Updates, Options and Local MCP / SDK use the same service and CyMCPSDK Registry. '
-        'Install the CyInstaller setup for managed updates; a portable payload has no `_cyinstall` registration.\n\n'
-        'CLI: `runtime/desktop/CyDocStudioRuntime --tool`. Exported manuals remain offline HTML. See `LICENCES/` and the source Studio guide.\n', encoding='utf-8')
     print('Linux native payload: '+str(output), flush=True)
 
 

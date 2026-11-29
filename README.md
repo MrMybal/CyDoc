@@ -12,8 +12,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Application license</sub><br><a href="LICENSE"><strong>MIT</strong></a></p>
-      <p><sub>Versions</sub><br><a href="VERSION.md"><strong>Reader 0.2.0</strong><br><strong>Studio 0.2.0</strong></a><br><strong>IN DEVELOPMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyDoc/releases/tag/v0.2.0"><strong>Download Studio 0.2.0</strong></a><br><sub>Windows x64 · Linux x64 (X11)</sub></p>
+      <p><sub>Versions</sub><br><a href="VERSION.md"><strong>Reader 0.2.0</strong><br><strong>Studio 0.2.1</strong></a><br><strong>IN DEVELOPMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyDoc/releases/tag/v0.2.1"><strong>Download Studio 0.2.1</strong></a><br><sub>Windows x64 · Linux x64 (X11)</sub></p>
     </td>
   </tr>
 </table>
@@ -23,7 +23,7 @@
 
 A modular documentation library for application and plug-in developers. Write illustrated manuals, open the right explanation from your application and ship a searchable reader that works directly from local files. The optional **CyDoc Studio** editor adds visual and Markdown authoring.
 
-> **IN DEVELOPMENT · Reader 0.2.0 · Studio 0.2.0**
+> **IN DEVELOPMENT · Reader 0.2.0 · Studio 0.2.1**
 >
 > This is an early implementation with a Windows and Linux editor. Native integrations and media compatibility still need target validation. Read the [version notes and known limitations](VERSION.md).
 
@@ -54,17 +54,17 @@ Review the [documented limits and issue tracking](VERSION.md#documented-limitati
 
 ---
 
-Studio 0.2.0 uses CyMCPSDK 0.7.5 for the integrated assistant and local automation, and CyInstaller 0.1.0 for setup, managed updates and rollback on Windows and Linux X11. See the [version notes](VERSION.md).
+Studio 0.2.1 uses CyMCPSDK 0.7.5 for the integrated assistant and local automation, and CyInstaller 0.1.0 for setup, managed updates and rollback on Windows and Linux X11. See the [version notes](VERSION.md).
 
 ## Installation
 
 ### Install Studio on Windows or Linux
 
-1. Download the [Windows x64 setup](https://github.com/MrMybal/CyDoc/releases/download/v0.2.0/CyDocStudio-0.2.0-win-x64-setup.exe) or [Linux x64 setup](https://github.com/MrMybal/CyDoc/releases/download/v0.2.0/CyDocStudio-0.2.0-linux-x64-setup.run).
-2. Close any older Studio copy. Run the Windows setup, or on Linux run `chmod +x CyDocStudio-0.2.0-linux-x64-setup.run` then `./CyDocStudio-0.2.0-linux-x64-setup.run`. Choose a separate, empty destination when migrating from a portable copy.
+1. Download the [Windows x64 setup](https://github.com/MrMybal/CyDoc/releases/download/v0.2.1/CyDocStudio-0.2.1-win-x64-setup.exe) or [Linux x64 setup](https://github.com/MrMybal/CyDoc/releases/download/v0.2.1/CyDocStudio-0.2.1-linux-x64-setup.run).
+2. Close any older Studio copy. Run the Windows setup, or on Linux run `chmod +x CyDocStudio-0.2.1-linux-x64-setup.run` then `./CyDocStudio-0.2.1-linux-x64-setup.run`. Choose a separate, empty destination when migrating from a portable copy.
 3. Start Studio and choose **Open the CyDoc example**, or create a local project. Local use requires no account.
 
-CyInstaller manages updates and rollback; projects and settings stay outside the installation. Python, Node and CEF are bundled. Linux requires X11, OpenGL 3.3, GTK 3, GLFW and libcurl; Ubuntu 24.04 x64 is the tested target. [Release notes, portable payloads, online bootstraps and SHA-256 checksums](https://github.com/MrMybal/CyDoc/releases/tag/v0.2.0) accompany both setups. Updates use Ed25519 signatures; Windows Authenticode is not configured. The Python/CEF bridge runs without the CEF process sandbox; open trusted projects.
+CyInstaller manages updates and rollback; projects and settings stay outside the installation. Python, Node and CEF are bundled. Linux requires X11, OpenGL 3.3, GTK 3, GLFW and libcurl; Ubuntu 24.04 x64 is the tested target. [Release notes, portable payloads, online bootstraps and SHA-256 checksums](https://github.com/MrMybal/CyDoc/releases/tag/v0.2.1) accompany both setups. Updates use the configured GitHub repository over HTTPS and SHA-256 checksums, without a signing key; Windows Authenticode is not configured. The Python/CEF bridge runs without the CEF process sandbox; open trusted projects.
 
 ### Use the library or browser editor
 
@@ -179,6 +179,8 @@ The component table is an index. Preserve the [Studio notices](https://github.co
 - [English manual](https://mrmybal.github.io/CyDoc/manual/Documentation.html#/en/overview) · [Manuel en français](https://mrmybal.github.io/CyDoc/manual/Documentation.html#/fr/overview).
 - [Product website](https://mrmybal.github.io/CyDoc/) · [Studio setup](https://github.com/MrMybal/CyDoc/blob/main/studio/README.md).
 - [Source repository](https://github.com/MrMybal/CyDoc) · [Releases](https://github.com/MrMybal/CyDoc/releases) · [Issue tracker](https://github.com/MrMybal/CyDoc/issues).
+
+Studio 0.2.1 adds autonomous portable archives with local `UserData/`, and a Debian/Ubuntu `.deb` package. Installed Studio 0.2.0 adopted Ed25519 and cannot accept this GitHub-mode release through an ordinary update: use the [retained-data migration guide](https://github.com/MrMybal/CyDoc/blob/main/.cyinstaller/MIGRATION.md).
 
 <details>
 <summary><strong>AI Usage</strong></summary>

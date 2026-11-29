@@ -124,29 +124,10 @@ try {
     Copy-Item -LiteralPath (Join-Path $CyInstallerRoot 'licenses') -Destination (Join-Path $installerNotices 'third-party') -Recurse
     & $privatePython (Join-Path $PSScriptRoot 'collect_notices.py') (Join-Path $licences 'Python-components')
     if ($LASTEXITCODE) { throw 'Python component notice collection failed.' }
-    & $privatePython (Join-Path $PSScriptRoot 'prepare_package.py') $packageRoot
+    & $privatePython (Join-Path $PSScriptRoot 'prepare_package.py') $packageRoot --refresh
     if ($LASTEXITCODE) { throw 'Runtime packaging failed.' }
     # PyInstaller includes Python package distribution metadata; retain it with the runtime.
-    @'
-# CyDoc Studio for Windows
 
-Start `CyDocStudio.exe`. Keep `app/`, `runtime/` and `LICENCES/` beside it.
-
-The local editor opens directly. No account, password or sign-in is required. Existing local projects remain available. User projects/settings are stored in `%LOCALAPPDATA%/CyDocStudio`; pass `--data PATH` to choose another private location.
-
-The editor works with folder projects without Git. Git and remote repositories are optional. Accounts and team invitations are used only when connecting to an online service. Complete the English and French pages before publishing. Published `Documentation/Documentation.html` works without Studio or a server.
-
-On the Projects screen, use Open the CyDoc example to create an editable copy with English/French pages, media, diagrams and API examples. Editor, Documentation, Assistant, Updates, Options and Local MCP / SDK are full-window tabs. Documentation opens its own bundled reader; the Editor tab retains your working document.
-
-Use Options for English/French, theme, text size and opening allowed application folders. Local MCP / SDK shows a configuration template; no Studio token is needed for the local workspace. An online connection requires a token from the Account panel. The integrated Assistant tab uses the native CyMCPSDK ChatUI. Give independent CLI/MCP processes different private job directories.
-
-Install using the offline CyInstaller setup for managed updates. The compiled payload itself is portable and has no fabricated _cyinstall folder. The Updates tab delegates checks, downloads, verification, replacement and rollback to the installed engine. An existing portable copy migrates to a separate installation folder; close it before setup. Projects, jobs and browser drafts keep their data paths. Existing appearance settings are copied once into the data folder's config/ subdirectory; originals are preserved.
-
-The command-line executable is `runtime/desktop/CyDocStudioRuntime.exe --tool`. Pass `--data-dir YOUR_PRIVATE_JOB_DIRECTORY mcp` for MCP, with CYDOC_STUDIO_ORIGIN in its environment. Set CYDOC_STUDIO_TOKEN only for an account-based service. `CyDocStudioRuntime.exe --update-action info|check|window` exposes the same update adapter without starting an editor workspace.
-
-Sources and deployment guide: https://github.com/MrMybal/CyDoc/tree/main/studio
-Component notices: LICENCES/ and runtime dependency notices. This Python CyUI CEF bridge runs without the CEF process sandbox on Windows; see the source deployment guide for that boundary.
-'@ | Set-Content -LiteralPath (Join-Path $packageRoot 'README.md') -Encoding utf8
     $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
     $visualStudio = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
     if (-not $visualStudio) { throw 'MSVC C++ build tools are required for the native Windows launcher.' }

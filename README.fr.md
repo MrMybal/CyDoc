@@ -12,8 +12,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de l’application</sub><br><a href="LICENSE"><strong>MIT</strong></a></p>
-      <p><sub>Versions</sub><br><a href="VERSION.fr.md"><strong>Lecteur 0.2.0</strong><br><strong>Studio 0.2.0</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyDoc/releases/tag/v0.2.0"><strong>Télécharger Studio 0.2.0</strong></a><br><sub>Windows x64 · Linux x64 (X11)</sub></p>
+      <p><sub>Versions</sub><br><a href="VERSION.fr.md"><strong>Lecteur 0.2.0</strong><br><strong>Studio 0.2.1</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyDoc/releases/tag/v0.2.1"><strong>Télécharger Studio 0.2.1</strong></a><br><sub>Windows x64 · Linux x64 (X11)</sub></p>
     </td>
   </tr>
 </table>
@@ -23,7 +23,7 @@
 
 Bibliothèque de documentation modulaire pour les développeurs d’applications et de plugins. Rédigez des manuels illustrés, ouvrez la bonne explication depuis votre application et livrez un lecteur avec recherche qui fonctionne directement depuis des fichiers locaux. L’éditeur optionnel **CyDoc Studio** ajoute l’écriture visuelle et Markdown.
 
-> **EN DÉVELOPPEMENT · Lecteur 0.2.0 · Studio 0.2.0**
+> **EN DÉVELOPPEMENT · Lecteur 0.2.0 · Studio 0.2.1**
 >
 > Il s’agit d’une première implémentation avec un éditeur Windows et Linux. Les intégrations natives et la compatibilité des médias nécessitent encore des vérifications sur les cibles. Consultez les [notes de version et limites connues](VERSION.fr.md).
 
@@ -54,17 +54,17 @@ Consultez les [limites documentées et le suivi des problèmes](VERSION.fr.md#li
 
 ---
 
-Studio 0.2.0 utilise CyMCPSDK 0.7.5 pour l’assistant intégré et l’automatisation locale, et CyInstaller 0.1.0 pour le setup, les mises à jour gérées et le retour arrière sous Windows et Linux X11. Consultez les [notes de version](VERSION.fr.md).
+Studio 0.2.1 utilise CyMCPSDK 0.7.5 pour l’assistant intégré et l’automatisation locale, et CyInstaller 0.1.0 pour le setup, les mises à jour gérées et le retour arrière sous Windows et Linux X11. Consultez les [notes de version](VERSION.fr.md).
 
 ## Installation
 
 ### Installer Studio sous Windows ou Linux
 
-1. Téléchargez le [setup Windows x64](https://github.com/MrMybal/CyDoc/releases/download/v0.2.0/CyDocStudio-0.2.0-win-x64-setup.exe) ou le [setup Linux x64](https://github.com/MrMybal/CyDoc/releases/download/v0.2.0/CyDocStudio-0.2.0-linux-x64-setup.run).
-2. Fermez toute ancienne copie de Studio. Lancez le setup Windows ou, sous Linux, `chmod +x CyDocStudio-0.2.0-linux-x64-setup.run` puis `./CyDocStudio-0.2.0-linux-x64-setup.run`. Utilisez une destination distincte et vide pour migrer depuis une copie portable.
+1. Téléchargez le [setup Windows x64](https://github.com/MrMybal/CyDoc/releases/download/v0.2.1/CyDocStudio-0.2.1-win-x64-setup.exe) ou le [setup Linux x64](https://github.com/MrMybal/CyDoc/releases/download/v0.2.1/CyDocStudio-0.2.1-linux-x64-setup.run).
+2. Fermez toute ancienne copie de Studio. Lancez le setup Windows ou, sous Linux, `chmod +x CyDocStudio-0.2.1-linux-x64-setup.run` puis `./CyDocStudio-0.2.1-linux-x64-setup.run`. Utilisez une destination distincte et vide pour migrer depuis une copie portable.
 3. Lancez Studio et choisissez **Open the CyDoc example**, ou créez un projet local. Aucun compte n’est requis en local.
 
-CyInstaller gère les mises à jour et le retour arrière ; les projets et préférences restent hors de l’installation. Python, Node et CEF sont inclus. Linux nécessite X11, OpenGL 3.3, GTK 3, GLFW et libcurl ; Ubuntu 24.04 x64 est la cible testée. Les [notes de release, paquets portables, setups en ligne et sommes SHA-256](https://github.com/MrMybal/CyDoc/releases/tag/v0.2.0) accompagnent les deux installeurs. Les mises à jour utilisent des signatures Ed25519 ; Authenticode Windows n’est pas configuré. Le pont Python/CEF fonctionne sans le bac à sable de processus CEF ; ouvrez des projets de confiance.
+CyInstaller gère les mises à jour et le retour arrière ; les projets et préférences restent hors de l’installation. Python, Node et CEF sont inclus. Linux nécessite X11, OpenGL 3.3, GTK 3, GLFW et libcurl ; Ubuntu 24.04 x64 est la cible testée. Les [notes de release, paquets portables, setups en ligne et sommes SHA-256](https://github.com/MrMybal/CyDoc/releases/tag/v0.2.1) accompagnent les deux installeurs. Les mises à jour utilisent le dépôt GitHub configuré, HTTPS et les empreintes SHA-256, sans clé de signature ; Authenticode Windows n’est pas configuré. Le pont Python/CEF fonctionne sans le bac à sable de processus CEF ; ouvrez des projets de confiance.
 
 ### Utiliser la bibliothèque ou l’éditeur dans le navigateur
 
@@ -179,6 +179,8 @@ Le tableau est un index. Conservez les [notices de Studio](https://github.com/Mr
 - [Manuel français](https://mrmybal.github.io/CyDoc/manual/Documentation.html#/fr/overview) · [English manual](https://mrmybal.github.io/CyDoc/manual/Documentation.html#/en/overview).
 - [Présentation](https://mrmybal.github.io/CyDoc/?lang=fr) · [Installation de Studio](https://github.com/MrMybal/CyDoc/blob/main/studio/README.md).
 - [Dépôt des sources](https://github.com/MrMybal/CyDoc) · [Releases](https://github.com/MrMybal/CyDoc/releases) · [Suivi des problèmes](https://github.com/MrMybal/CyDoc/issues).
+
+Studio 0.2.1 ajoute des archives portables autonomes avec un dossier local `UserData/`, ainsi qu’un paquet Debian/Ubuntu `.deb`. Une installation Studio 0.2.0 utilise Ed25519 et refuse cette release en mode GitHub par une mise à jour ordinaire : suivez le [guide de migration avec conservation des données](https://github.com/MrMybal/CyDoc/blob/main/.cyinstaller/MIGRATION.md).
 
 <details>
 <summary><strong>AI Usage</strong></summary>

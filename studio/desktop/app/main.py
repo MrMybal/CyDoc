@@ -41,13 +41,17 @@ def main():
     args = parser.parse_args()
     frozen = bool(getattr(sys, 'frozen', False))
     distribution = Path(sys.executable).resolve().parents[2] if frozen else None
-    data = (args.data or default_data_directory()).resolve()
+    from portable import studio_data_directory, portable_data_root
+    data = studio_data_directory(distribution, args.data)
     from updater import UpdateService
-    updates = UpdateService(distribution, ['--data',str(data), *(['--origin',args.origin] if args.origin else [])])
+    local_arguments = [] if portable_data_root(distribution) else ['--data',str(data)]
+    if args.health_report:local_arguments += ['--health-report',str(args.health_report.resolve())]
+    if args.exit_after:local_arguments += ['--exit-after',str(args.exit_after)]
+    updates = UpdateService(distribution, [*local_arguments, *(['--origin',args.origin] if args.origin else [])])
     atexit.register(updates.close)
     if args.update_action:
         if args.update_action == 'info':
-            print(json.dumps({'appId':'mrmybal.cydocstudio','mode':updates.mode}));return
+            print(json.dumps({'appId':'mrmybal.cydocstudio','mode':updates.mode,'portable':updates.is_portable}));return
         if updates.mode != 'managed':
             print(json.dumps({'type':'result','code':11,'status':'not_installed','message':'A CyInstaller installation or repair is required.'}),file=sys.stderr)
             raise SystemExit(11)
@@ -270,7 +274,7 @@ def main():
         if args.cy_updated_from:
             i.text_wrapped(tr('Updated from ','Mise à jour depuis ')+args.cy_updated_from)
         if updates.mode!='managed':
-            i.text_wrapped(tr('Install Studio with its signed CyInstaller setup to enable managed updates. Your projects and drafts remain in the existing data folder.', 'Installez Studio avec son setup CyInstaller signé pour activer les mises à jour gérées. Vos projets et brouillons restent dans le dossier de données existant.'))
+            i.text_wrapped(tr('Use a CyInstaller setup or the complete autonomous portable archive to enable updates. Existing projects and drafts remain in their data folder.', 'Utilisez un setup CyInstaller ou l’archive portable autonome complète pour activer les mises à jour. Les projets et brouillons existants restent dans leur dossier de données.'))
             if updates.mode=='repair':i.text_wrapped(tr('The installer engine or registration needs repair.', 'Le moteur ou l’enregistrement de l’installation doit être réparé.'))
         else:
             if not updates.busy:
@@ -434,7 +438,7 @@ def main():
             health_written=True
             if args.health_report:
                 args.health_report.parent.mkdir(parents=True,exist_ok=True)
-                args.health_report.write_text(json.dumps({'version':studio_version,'ready':True,'confirmed':updates.confirmed,'updateMode':updates.mode,'updatedFrom':args.cy_updated_from,'pid':os.getpid(),'origin':origin}),encoding='utf-8')
+                args.health_report.write_text(json.dumps({'version':studio_version,'ready':True,'confirmed':updates.confirmed,'updateMode':updates.mode,'portable':updates.is_portable,'updatedFrom':args.cy_updated_from,'pid':os.getpid(),'origin':origin}),encoding='utf-8')
         if args.exit_after and not exit_timer_requested and time.monotonic()-start > args.exit_after:
             exit_timer_requested=True;close_guard.request()
         if close_guard.request_id and not close_guard.sent:

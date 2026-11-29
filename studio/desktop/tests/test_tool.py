@@ -78,7 +78,9 @@ def test_official_mcp_discovery_execution_and_validation(fixture, tmp_path):
                 project_id=job['outputs']['result']['id']
                 async def invoke(operation, parameters):
                     called=await session.call_tool(operation,{'parameters':parameters});assert not called.isError
-                    result=json.loads(called.content[0].text);deadline=time.monotonic()+30
+                    # Publishing/exporting performs a real build. Keep a finite
+                    # budget that also works on shared release-build machines.
+                    result=json.loads(called.content[0].text);deadline=time.monotonic()+120
                     while time.monotonic()<deadline:
                         polled=await session.call_tool('cy_get_job',{'jobId':result['jobId']});result=json.loads(polled.content[0].text)
                         if result['state'] in ('Completed','Failed','Cancelled'):

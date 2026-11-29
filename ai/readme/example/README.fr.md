@@ -12,8 +12,8 @@
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Licence de l’application</sub><br><a href="../../../LICENSE"><strong>MIT</strong></a></p>
-      <p><sub>Versions</sub><br><a href="VERSION.fr.md"><strong>Lecteur 0.2.0</strong><br><strong>Studio 0.1.2</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
-      <p><a href="https://github.com/MrMybal/CyDoc/releases/download/studio-v0.1.2/CyDocStudio-0.1.2-windows-x64.zip"><strong>Télécharger Studio</strong></a><br><sub>Windows x64 · portable</sub></p>
+      <p><sub>Versions</sub><br><a href="VERSION.fr.md"><strong>Lecteur 0.2.0</strong><br><strong>Studio 0.2.1</strong></a><br><strong>EN DÉVELOPPEMENT</strong></p>
+      <p><a href="https://github.com/MrMybal/CyDoc/releases/download/v0.2.1/CyDocStudio-0.2.1-win-x64-portable.zip"><strong>Télécharger Studio</strong></a><br><sub>Windows x64 · Linux x64 (X11)</sub></p>
     </td>
   </tr>
 </table>
@@ -23,9 +23,9 @@
 
 Bibliothèque de documentation modulaire pour les développeurs d’applications et de plugins. Rédigez des manuels illustrés, ouvrez la bonne explication depuis votre application et livrez un lecteur avec recherche qui fonctionne directement depuis des fichiers locaux. L’éditeur optionnel **CyDoc Studio** ajoute l’écriture visuelle et Markdown.
 
-> **EN DÉVELOPPEMENT · Lecteur 0.2.0 · Studio 0.1.2**
+> **EN DÉVELOPPEMENT · Lecteur 0.2.0 · Studio 0.2.1**
 >
-> Il s’agit d’une première implémentation avec un éditeur Windows publié. Les intégrations natives et la compatibilité des médias nécessitent encore des vérifications sur les cibles. Consultez les [notes de version et limites connues](VERSION.fr.md).
+> Il s’agit d’une première implémentation avec un éditeur Windows et Linux. Les intégrations natives et la compatibilité des médias nécessitent encore des vérifications sur les cibles. Consultez les [notes de version et limites connues](VERSION.fr.md).
 
 [![Le lecteur CyDoc avec son arborescence, un guide de démarrage et le sommaire de la page](assets/reader.webp)](assets/reader.webp)
 
@@ -48,17 +48,17 @@ Studio fournit un éditeur visuel/Markdown, une arborescence, l’import de méd
 
 ---
 
-La compilation depuis les sources utilise désormais CyMCPSDK 0.7.5 pour l’assistant intégré et l’automatisation locale. Le téléchargement publié Studio 0.1.2 précède cette migration.
+Studio 0.2.1 utilise CyMCPSDK 0.7.5 pour l’assistant intégré et l’automatisation locale. CyInstaller gère les installations et les portables autonomes ; les données portables restent dans `UserData/`.
 
 ## Installation
 
 ### Utiliser l’éditeur Windows
 
-1. [Téléchargez CyDoc Studio 0.1.2 pour Windows x64](https://github.com/MrMybal/CyDoc/releases/download/studio-v0.1.2/CyDocStudio-0.1.2-windows-x64.zip).
-2. Extrayez toute l’archive et lancez `CyDocStudio.exe`. Gardez `app/`, `runtime/` et `LICENCES/` à côté.
+1. [Téléchargez CyDoc Studio 0.2.1 pour Windows x64](https://github.com/MrMybal/CyDoc/releases/download/v0.2.1/CyDocStudio-0.2.1-win-x64-portable.zip).
+2. Extrayez toute l’archive et lancez `CyDocStudio.exe`. Conservez le dossier complet, dont `_cyinstall/` et `UserData/`.
 3. Choisissez **Open the CyDoc example**, ou créez un projet local. Aucun compte n’est requis en local.
 
-L’application est portable et ses moteurs d’exécution sont inclus. Les [notes de release et sommes de contrôle](https://github.com/MrMybal/CyDoc/releases/tag/studio-v0.1.2) accompagnent le ZIP. Le pont Windows Python/CEF actuel s’exécute sans le bac à sable de processus CEF ; ouvrez des projets de confiance.
+La release propose aussi un setup Windows, des paquets Linux `.run`/`.deb` et un portable Linux autonome. Les moteurs d’exécution sont inclus. Les installations 0.2.0 nécessitent la [migration avec conservation des données](https://github.com/MrMybal/CyDoc/blob/main/.cyinstaller/MIGRATION.md). Les [notes de release et sommes de contrôle](https://github.com/MrMybal/CyDoc/releases/tag/v0.2.1) accompagnent le ZIP. Le pont Windows Python/CEF actuel s’exécute sans le bac à sable de processus CEF ; ouvrez des projets de confiance.
 
 ### Utiliser la bibliothèque ou l’éditeur dans le navigateur
 

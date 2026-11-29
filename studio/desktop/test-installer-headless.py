@@ -31,6 +31,8 @@ def main():
     parser.add_argument('--engine',type=Path,default=Path('D:/_Project/CyInstaller/build/bin/Release/cyinstall.exe'))
     args=parser.parse_args()
     repo=Path(__file__).resolve().parents[2]
+    if json.loads((repo/'.cyinstaller/cyinstaller.json').read_text('utf-8')).get('signing',{}).get('mode')=='github':
+        parser.error('This legacy Ed25519 fixture is disabled for GitHub mode. Use the private native GitHub-mode fixtures.')
     work=args.work.resolve();assert work.is_relative_to(repo/'.tmp') and not work.exists()
     work.mkdir(parents=True)
     app_id='mrmybal.cydocstudio.test.v'+uuid4().hex[:12]

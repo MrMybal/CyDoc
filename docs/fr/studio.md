@@ -4,15 +4,15 @@ title: CyDoc Studio
 description: Écrire, organiser et publier une documentation avec l’éditeur visuel et Markdown.
 section: Premiers pas
 order: 3
-sourceRevision: 7
+sourceRevision: 9
 ---
 CyDoc Studio est l’éditeur facultatif des manuels CyDoc. Travaillez en local sans compte, ou rejoignez un espace hébergé pour écrire en équipe. Votre documentation publiée reste indépendante de Studio.
 
 ## Démarrer en local {#start}
 
-[Consultez les téléchargements Studio disponibles](https://github.com/MrMybal/CyDoc/releases). Studio 0.2.0 fournit des paquets natifs Windows x64 et Linux x64 : un setup Windows `.exe` et un setup Linux `.run` (rendez ce dernier exécutable avant de le lancer). Linux nécessite un affichage X11 et OpenGL 3.3 ; Ubuntu 24.04 x64 est la cible de validation. L’installeur présente les bibliothèques d’exécution nécessaires avant l’installation.
+[Consultez les téléchargements Studio disponibles](https://github.com/MrMybal/CyDoc/releases). Studio 0.2.1 fournit des paquets natifs Windows x64 et Linux x64 : un setup Windows `.exe` et un setup Linux `.run` (rendez ce dernier exécutable avant de le lancer). Linux nécessite un affichage X11 et OpenGL 3.3 ; Ubuntu 24.04 x64 est la cible de validation. L’installeur présente les bibliothèques d’exécution nécessaires avant l’installation.
 
-Lancez **CyDocStudio.exe** sous Windows ou **CyDocStudio** sous Linux. L’application s’ouvre directement, sans inscription ni connexion. Vous pouvez aussi extraire un paquet portable complet ; conservez ensemble les dossiers qui l’accompagnent. Les mises à jour gérées nécessitent une installation avec CyInstaller.
+Lancez **CyDocStudio.exe** sous Windows ou **CyDocStudio** sous Linux. L’application s’ouvre directement, sans inscription ni connexion. Choisissez un setup ou extrayez l’archive `*-portable.zip` complète : le portable autonome inclut CyInstaller. Conservez ensemble les dossiers qui l’accompagnent, notamment `_cyinstall/` et `UserData/`.
 
 Les onglets **Éditeur**, **Documentation**, **Assistant**, **Mises à jour**, **Options** et **MCP / SDK local** occupent la fenêtre de l’application. Documentation ouvre le manuel intégré dans sa propre vue. Le retour à l’éditeur conserve votre page de travail et sa position de défilement.
 
@@ -98,10 +98,18 @@ Donnez un nom à la conversation pour conserver son historique privé et laissez
 
 ## Installer et mettre à jour Studio {#updates}
 
-Studio 0.2.0 inclut le setup CyInstaller et un onglet **Mises à jour**. Pour une première installation gérée, fermez l’éditeur portable et lancez le setup hors ligne vers un dossier d’installation distinct et vide. Vos projets, résultats de tâches et brouillons du navigateur conservent leurs emplacements de données. Les préférences sont copiées dans le sous-dossier `config/` du dossier de données existant ; leurs anciennes copies restent disponibles.
+Studio 0.2.1 inclut le setup CyInstaller et un onglet **Mises à jour**. Fermez Studio avant de lancer le setup hors ligne vers un dossier d’installation vide. Les projets, résultats de tâches et brouillons du navigateur d’une installation existante conservent leurs emplacements de données. Une installation et un portable autonome utilisent des dossiers de données distincts ; passer de l’un à l’autre nécessite une copie explicite de vos données privées. Les préférences des anciennes installations sont copiées dans le sous-dossier `config/` du dossier de données existant ; leurs anciennes copies restent disponibles.
 
 Dans une copie installée, ouvrez Mises à jour et sélectionnez **Rechercher des mises à jour** pour un nouveau contrôle. **Ouvrir CyInstaller** affiche la version disponible et ses notes. Choisir **Plus tard** laisse Studio ouvert. Après votre accord, Studio attend la sauvegarde du travail en cours, puis laisse l’installeur fermer et remplacer le programme. Si la sauvegarde échoue, reconnectez l’éditeur et réessayez ; la mise à jour ne doit pas supprimer un brouillon.
 
 L’installeur gère la vérification, la relance et la version précédente. Après une mise à jour réussie, Studio affiche sa version d’origine. Si plusieurs démarrages ne parviennent pas à terminer l’initialisation, l’installeur peut proposer un retour à la version précédente. Un contrôle hors ligne ou en échec est indiqué explicitement au lieu d’être présenté comme à jour.
 
-Les copies portables et de développement ne recherchent pas automatiquement les mises à jour. Elles nécessitent un véritable setup pour activer ce fonctionnement. Les contrôles en ligne nécessitent aussi la publication des fichiers de release signés par l’éditeur ; préparer un setup localement ne les publie pas. Une désinstallation normale conserve les préférences et le travail ; lisez les choix de suppression supplémentaires avant de retirer des fichiers utilisateur.
+L’archive portable complète 0.2.1 inclut son propre updater et conserve les données privées dans son dossier local `UserData/`. Conservez tout ce dossier lors d’un déplacement : les projets créés dans cet espace le suivent, tandis que les dossiers applicatifs externes gardent leur emplacement. Une copie de développement ou un payload brut nécessite un setup ou l’archive portable complète pour disposer des mises à jour. Les contrôles en ligne nécessitent des fichiers de release accessibles sur GitHub et vérifient leur SHA-256 via HTTPS, sans signature cryptographique des mises à jour. Une désinstallation normale conserve les préférences et le travail ; lisez les choix de suppression supplémentaires avant de retirer des fichiers utilisateur.
+
+### Migrer depuis Studio 0.2.0
+
+Studio 0.2.0 utilise Ed25519. Son updater refuse correctement le passage à la vérification GitHub sans clé. Fermez Studio, sauvegardez son dossier de données existant, désinstallez l’ancienne copie gérée en conservant configuration, données et fichiers utilisateur, puis installez 0.2.1 dans une destination vide. Gardez le même dossier de données par utilisateur. Il s’agit d’une réinstallation explicite, et non d’une mise à jour automatique ordinaire. Ne modifiez jamais le reçu de confiance pour contourner le refus.
+
+Une ancienne copie portable brute utilisait le dossier habituel de données par utilisateur. Pour adopter une copie portable autonome, fermez les deux copies et copiez explicitement ces données privées dans le dossier `UserData/` du nouveau portable ; conservez la sauvegarde originale. L’application ne déplace pas silencieusement les données partagées.
+
+Sous Linux, installez le fichier `.deb` local vérifié avec APT ; les mises à jour suivantes utilisent le `.deb` GitHub via le moteur CyInstaller local. Aucun dépôt APT éditeur n’est configuré. Le mode GitHub utilise HTTPS et SHA-256, sans signature cryptographique des mises à jour.

@@ -1,5 +1,5 @@
 import { readFile, writeFile, mkdir, rename, lstat, readdir, realpath, stat } from 'node:fs/promises';
-import { resolve, relative, dirname, join, isAbsolute } from 'node:path';
+import { resolve, relative, dirname, basename, join, isAbsolute } from 'node:path';
 import { randomBytes, createHash, scryptSync, timingSafeEqual } from 'node:crypto';
 
 export class StudioError extends Error {
@@ -75,6 +75,23 @@ export class Database {
     await mkdir(this.directory, { recursive: true, mode: 0o700 });
     this.file = join(this.directory, 'studio.json');
     this.data = await json(this.file, { version: 1, users: {}, sessions: {}, projects: {}, invitations: {}, tokens: {} });
+    let relocated = false;
+    for (const [id, project] of Object.entries(this.data.projects || {})) {
+      if (!/^[a-f0-9]{32}$/.test(id) || project?.id !== id || typeof project.root !== 'string' || project.managed === false) continue;
+      const localRoot = await contained(this.directory, join('projects', id));
+      // Old records had no ownership marker. Recover only the exact managed
+      // projects/<id> layout when the copied local authoring folder exists.
+      let legacy = false;
+      if (project.managed === undefined && basename(project.root) === id && basename(dirname(project.root)) === 'projects') {
+        try { legacy = (await stat(await contained(localRoot, '.CyDocBuild/cydoc.config.json'))).isFile(); }
+        catch (error) { if (error.code !== 'ENOENT') throw error; }
+      }
+      if (project.managed === true || legacy) {
+        if (project.root !== localRoot || project.managed !== true) relocated = true;
+        project.root = localRoot; project.managed = true;
+      }
+    }
+    if (relocated) await atomic(this.file, JSON.stringify(this.data, null, 2));
     return this;
   }
   async change(fn) {

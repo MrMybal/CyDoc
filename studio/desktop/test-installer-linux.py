@@ -32,6 +32,8 @@ def main():
     args=parser.parse_args()
     if sys.platform!='linux':parser.error('Run on Linux with Xvfb installed.')
     repo=Path(__file__).resolve().parents[2]
+    if json.loads((repo/'.cyinstaller/cyinstaller.json').read_text('utf-8')).get('signing',{}).get('mode')=='github':
+        parser.error('This legacy Ed25519 fixture is disabled for GitHub mode. Use test-release-github-linux.py.')
     work,storage=args.work.resolve(),args.storage.resolve()
     if not work.is_relative_to(repo/'.tmp') or work.exists()!=args.resume_setup or storage.exists()!=args.resume_setup:parser.error('Use fresh work and storage directories or explicitly resume their setup.')
     if not args.worker:

@@ -21,41 +21,41 @@ def rpc(endpoint, method, parameters=None, token=''):
         return json.load(response)
 
 
-def test_free_advertisement_and_protected_profiles(tmp_path, monkeypatch):
-    for profile in ('free', 'local-controlled', 'token-only', 'protected'):
-        data = tmp_path/profile
-        data.mkdir()
-        saved = {'profile': profile, 'port': 0, 'operatorSetting': 'preserved'}
-        (data/'mcp-settings.json').write_text(json.dumps(saved), 'utf-8')
-        # Ephemeral fixture credential, not a provider or user secret.
-        token = 'test-only-'+'x'*40
-        monkeypatch.setenv('CYDOC_MCP_TOKEN', token)
-        with NativeHost(data) as host:
-            ready = host.start()
-            base = ready['endpoint'].removesuffix('/mcp')
-            with urlopen(base+'/.well-known/cymcp') as response:
-                advertised = json.load(response)
-            assert 'CyDoc Studio' in json.dumps(advertised)
-            assert token not in json.dumps(advertised)
-            assert 'tools' not in advertised
-            requires = profile in ('token-only', 'protected')
-            assert advertised['requiresToken'] == requires
-            probe = subprocess.run([executable(), '--probe', ready['endpoint']], capture_output=True, text=True, check=True)
-            result = json.loads(probe.stdout)
-            assert result['name'] == 'CyDoc Studio'
-            assert result['status'] == ('authentication_required' if requires else 'active')
-            if requires:
-                with pytest.raises(HTTPError) as denied:
-                    rpc(ready['endpoint'], 'initialize', {'protocolVersion': '2025-11-25', 'capabilities': {}, 'clientInfo': {'name': 'fixture', 'version': '1'}})
-                assert denied.value.code in (401, 403)
-            else:
-                assert 'result' in rpc(ready['endpoint'], 'initialize', {'protocolVersion': '2025-11-25', 'capabilities': {}, 'clientInfo': {'name': 'fixture', 'version': '1'}})
-            with pytest.raises(HTTPError):
-                urlopen(Request(base+'/v1', b'{"method":"describe"}', headers={'Content-Type': 'application/json'}))
-            if profile in ('local-controlled', 'protected'):
-                with pytest.raises(OperationError):
-                    host.request({'method': 'invoke', 'name': 'create_project', 'arguments': {'name': 'denied'}})
-        assert json.loads((data/'mcp-settings.json').read_text('utf-8')) == saved
+@pytest.mark.parametrize('profile', ('free', 'local-controlled', 'token-only', 'protected'))
+def test_free_advertisement_and_protected_profiles(tmp_path, monkeypatch, profile):
+    data = tmp_path/profile
+    data.mkdir()
+    saved = {'profile': profile, 'port': 0, 'operatorSetting': 'preserved'}
+    (data/'mcp-settings.json').write_text(json.dumps(saved), 'utf-8')
+    # Ephemeral fixture credential, not a provider or user secret.
+    token = 'test-only-'+'x'*40
+    monkeypatch.setenv('CYDOC_MCP_TOKEN', token)
+    with NativeHost(data) as host:
+        ready = host.start()
+        base = ready['endpoint'].removesuffix('/mcp')
+        with urlopen(base+'/.well-known/cymcp') as response:
+            advertised = json.load(response)
+        assert 'CyDoc Studio' in json.dumps(advertised)
+        assert token not in json.dumps(advertised)
+        assert 'tools' not in advertised
+        requires = profile in ('token-only', 'protected')
+        assert advertised['requiresToken'] == requires
+        probe = subprocess.run([executable(), '--probe', ready['endpoint']], capture_output=True, text=True, check=True)
+        result = json.loads(probe.stdout)
+        assert result['name'] == 'CyDoc Studio'
+        assert result['status'] == ('authentication_required' if requires else 'active')
+        if requires:
+            with pytest.raises(HTTPError) as denied:
+                rpc(ready['endpoint'], 'initialize', {'protocolVersion': '2025-11-25', 'capabilities': {}, 'clientInfo': {'name': 'fixture', 'version': '1'}})
+            assert denied.value.code in (401, 403)
+        else:
+            assert 'result' in rpc(ready['endpoint'], 'initialize', {'protocolVersion': '2025-11-25', 'capabilities': {}, 'clientInfo': {'name': 'fixture', 'version': '1'}})
+        with pytest.raises(HTTPError):
+            urlopen(Request(base+'/v1', b'{"method":"describe"}', headers={'Content-Type': 'application/json'}))
+        if profile in ('local-controlled', 'protected'):
+            with pytest.raises(OperationError):
+                host.request({'method': 'invoke', 'name': 'create_project', 'arguments': {'name': 'denied'}})
+    assert json.loads((data/'mcp-settings.json').read_text('utf-8')) == saved
 
 
 def test_existing_jobs_and_outputs_are_retained_without_replaying(tmp_path):

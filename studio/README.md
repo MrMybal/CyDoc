@@ -4,13 +4,13 @@ An optional authoring application for CyDoc: a browser editor, native Windows/Li
 
 Studio supports English and French interfaces, visual and Markdown editing, shared Yjs documents, live presence, automatic saving, page properties and hierarchy, private working history, local media, reader previews and publication. Projects work in ordinary folders without Git. Git can be enabled separately, with documentation commits, diffs, branches, history and HTTPS remotes.
 
-## Windows download
+## Windows and Linux downloads
 
-Current source builds are **Studio 0.2.0**, with native Linux X11 support, CyInstaller setup, managed Updates and graceful save-before-close. The published portable 0.1.2 archive below predates this integration. The [installer contract](../.cyinstaller/README.md) documents local signing, packaging and isolated end-to-end tests; local generation does not publish an online update feed.
+**Studio 0.2.1** includes native Windows x64 and Linux X11 shells, CyInstaller setup, managed Updates and graceful save-before-close. The [installer contract](../.cyinstaller/README.md) documents GitHub verification, packaging and isolated end-to-end tests. Updates use HTTPS and SHA-256; this distribution has no cryptographic update signature or Authenticode signature.
 
-[Download CyDoc Studio 0.1.2](https://github.com/MrMybal/CyDoc/releases/tag/studio-v0.1.2). Extract the complete Windows x64 ZIP, then start `CyDocStudio.exe`. Keep the adjacent `app/`, `runtime/` and `LICENCES/` directories. Node.js, Python and CEF are bundled; no separate runtime installation or local account setup is needed. This is a portable application, not an installer, and its executables are not code-signed.
+[Download CyDoc Studio 0.2.1](https://github.com/MrMybal/CyDoc/releases/tag/v0.2.1). Choose the Windows `.exe` setup, Linux `.run` setup or Ubuntu 24.04 x64 `.deb`. For an autonomous copy, extract the complete `*-portable.zip` and start `CyDocStudio.exe` (Windows) or `./CyDocStudio` (Linux). Keep every adjacent directory, including `_cyinstall/` and `UserData/`. Node.js, Python and CEF are bundled; no separate runtime installation or local account setup is needed. Linux still requires the native libraries listed below.
 
-The release includes `SHA256SUMS.txt`. Compare its ZIP hash with `Get-FileHash ./CyDocStudio-0.1.2-windows-x64.zip -Algorithm SHA256` before extracting. Project data is stored separately in `%LOCALAPPDATA%/CyDocStudio`; `--data PATH` selects another private location. The current Python CyUI CEF bridge runs without the CEF process sandbox on Windows. Open trusted documentation projects; native builds for other operating systems are not included.
+The release includes `SHA256SUMS.txt`. Compare the downloaded file's hash with `Get-FileHash FILE -Algorithm SHA256` (Windows) or `sha256sum FILE` (Linux) before execution. Installed data remains in `%LOCALAPPDATA%/CyDocStudio` or `$XDG_DATA_HOME/CyDocStudio` (default `~/.local/share/CyDocStudio`); portable data stays in that copy's `UserData/`. The current Python CyUI CEF bridge runs without the CEF process sandbox. See [the retained-data migration](../.cyinstaller/MIGRATION.md) before replacing an Ed25519 installation from 0.2.0.
 
 ## Work locally without an account
 
@@ -126,7 +126,7 @@ The Windows **Assistant** tab hosts the SDK's native ChatUI in a child window wi
 
 The **Local MCP / SDK** tab shows the live loopback HTTP endpoint and copyable configuration. New profiles use **Free**, without a token or an additional Registry write restriction. The saved profiles `local-controlled`, `token-only` and `protected` remain supported. Controlled profiles allow read operations; token profiles require `CYDOC_MCP_TOKEN`. Online Studio account permissions still apply behind the local bridge. Public discovery lives at `/.well-known/cymcp`; `/v1` retains separate private host authentication.
 
-[Agent integration and configuration](../ai/STUDIO.md) documents all operations, cancellation, profiles and optional connections to other applications. Settings and credentials are never added to the exported human manual. [Studio 0.2.0 downloads](https://github.com/MrMybal/CyDoc/releases/tag/v0.2.0) include the Assistant and CyMCPSDK integration on Windows x64 and Linux X11 x64.
+[Agent integration and configuration](../ai/STUDIO.md) documents all operations, cancellation, profiles and optional connections to other applications. Settings and credentials are never added to the exported human manual. [Studio 0.2.1 downloads](https://github.com/MrMybal/CyDoc/releases/tag/v0.2.1) include the Assistant and CyMCPSDK integration on Windows x64 and Linux X11 x64.
 
 ## Build Windows
 
@@ -185,3 +185,7 @@ For validation while the desktop remains in use, [the installer verification gui
 See [LICENCES.md](LICENCES.md) for component attribution and [../ai/STUDIO.md](../ai/STUDIO.md) for agent integration guidance.
 
 Studio builds its theme catalog, labels and palette tokens from the library registry and reader stylesheet. Native Options, editor Preferences and the bundled manual share these six IDs and synchronize selections. Saved legacy Studio themes migrate to the closest library theme. Exported application manuals retain their independent reader theme controls.
+
+## Studio 0.2.1 distributions
+
+Installed `.exe`/`.run` and Debian `.deb` packages retain the existing per-user data paths. Complete `*-portable.zip` archives include their own `_cyinstall/` engine and use local `UserData/` for settings, workspaces, jobs and browser profiles. Their `*-portable-payload.zip` companions are updater inputs. Keep all files together when moving a portable copy; its updater operates on that copy only. Raw build payloads are not autonomous portable releases. See [migration](../.cyinstaller/MIGRATION.md) for old 0.2.0 installed/portable copies.

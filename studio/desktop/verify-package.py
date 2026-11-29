@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import sys
+from types import CodeType
 sys.path.insert(0,str(Path(__file__).resolve().parent/'app'))
 from platform_paths import executable_name
 from PyInstaller.archive.readers import CArchiveReader
@@ -25,8 +26,21 @@ def main():
     assert runtime.is_file() and native.is_file()
     assert all((root/name).is_file() for name in required)
     archive = CArchiveReader(str(runtime))
-    modules = archive.open_embedded_archive('PYZ.pyz').toc
+    frozen = archive.open_embedded_archive('PYZ.pyz')
+    modules = frozen.toc
     assert not any(name.lower().startswith('cytools') for name in modules)
+    # A successful freeze must contain the current adapter sources, including
+    # lazy imports used only by managed portable copies.
+    def normalized(code):
+        return code.replace(co_filename='<studio>', co_consts=tuple(
+            normalized(value) if isinstance(value, CodeType) else value for value in code.co_consts))
+    assert {'main','host','updater','portable','sdk','storage','tool','platform_paths'} <= modules.keys()
+    source_count=0
+    for source in (Path(__file__).resolve().parent/'app').glob('*.py'):
+        if source.stem not in modules:continue  # Entry and platform-specific modules can live outside PYZ.
+        expected=compile(source.read_text('utf-8-sig'),str(source),'exec',dont_inherit=True,optimize=0)
+        assert normalized(frozen.extract(source.stem))==normalized(expected), 'Stale frozen adapter: '+source.name
+        source_count+=1
     private_names = {'state.sqlite3', 'desktop-settings.json', 'assistant-settings.json', 'host-ready.json', 'server-ready.json'}
     for path in root.rglob('*'):
         assert 'cytools' not in path.name.lower() and path.name != 'CyTool.json', path
@@ -59,7 +73,7 @@ def main():
         assert (manual/'Documentation.html').is_file() and (manual/'DocAI.md').is_file()
         assert all((manual/'DocData'/f'media-{module}.js').is_file() for module in configuration['modules'])
     summary = {'platform':sys.platform,'sdkRevision': (root/'LICENCES/CyMCPSDK-revision.txt').read_text('utf-8-sig').strip(),
-               'registryOperations': len(catalogue), 'pythonModulesInspected': len(modules),
+               'registryOperations': len(catalogue), 'pythonModulesInspected': len(modules), 'adapterSourcesMatched':source_count,
                'legacyRuntimeAbsent': True, 'privateStateAbsent': True, 'cliValidationPassed': True,'packagedExportPassed':True}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(summary, indent=2)+'\n', 'utf-8')

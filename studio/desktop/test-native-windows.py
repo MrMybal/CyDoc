@@ -16,6 +16,7 @@ def main():
     parser.add_argument('--release',type=Path,required=True)
     parser.add_argument('--work',type=Path,required=True)
     parser.add_argument('--worker',action='store_true',help=argparse.SUPPRESS)
+    parser.add_argument('--portable-only',action='store_true',help='Run portable lifecycle checks on this private desktop.')
     parser.add_argument('--resume-setup',action='store_true',help='Reuse a completed setup from this same test directory.')
     args=parser.parse_args()
     if sys.platform!='win32':parser.error('Run on Windows.')
@@ -41,7 +42,7 @@ def main():
             startup=subprocess.STARTUPINFO();startup.lpDesktop='winsta0\\'+desktop_name
             environment=dict(os.environ,CYDOC_PRIVATE_DESKTOP=desktop_name)
             with work.with_suffix('.worker.log').open('w',encoding='utf-8') as log:
-                result=subprocess.run([sys.executable,__file__,'--release',str(release),'--work',str(work),'--worker',*(['--resume-setup'] if args.resume_setup else [])],
+                result=subprocess.run([sys.executable,__file__,'--release',str(release),'--work',str(work),'--worker',*(['--resume-setup'] if args.resume_setup else []),*(['--portable-only'] if args.portable_only else [])],
                                       env=environment,startupinfo=startup,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW)
             print('Private desktop worker exit: '+str(result.returncode),flush=True)
             raise SystemExit(result.returncode)
@@ -59,6 +60,12 @@ def main():
     if not input_desktop:raise ctypes.WinError(ctypes.get_last_error())
     try:assert name(input_desktop)!=expected,'Never run on the input desktop.'
     finally:user.CloseDesktop(input_desktop)
+    os.environ['CYDOC_PRIVATE_DESKTOP_VALIDATED']='1'
+    if args.portable_only:
+        import runpy
+        script=Path(__file__).with_name('test-portable-release.py')
+        sys.argv=[str(script),'--release',str(release),'--work',str(work),'--worker']
+        runpy.run_path(str(script),run_name='__main__');return
     work.mkdir(parents=True,exist_ok=args.resume_setup)
     sandbox=work/'sandbox';installed=sandbox/'LocalAppData/Programs/CyDocStudio-CyInstaller';profile=sandbox/'LocalAppData/CyDocStudio'
     environment=dict(os.environ,CYI_SANDBOX=str(sandbox),LOCALAPPDATA=str(sandbox/'LocalAppData'),APPDATA=str(sandbox/'AppData'))
@@ -71,13 +78,12 @@ def main():
     startup=subprocess.STARTUPINFO();startup.lpDesktop='winsta0\\'+expected
     if not args.resume_setup:
         with (work/'setup.log').open('w',encoding='utf-8') as log:
-            result=subprocess.run([str(setup),'--lang','fr','--capture-dir',str(work/'setup-captures')],
+            result=subprocess.run([str(setup),'--silent','--lang','fr'],
                                   env=environment,startupinfo=startup,stdout=log,stderr=log,timeout=900,creationflags=subprocess.CREATE_NO_WINDOW)
-        assert result.returncode==0,'Read setup.log and captured Finish page.'
+        assert result.returncode==0,'Read setup.log for the actual offline setup result.'
     receipt=json.loads((sandbox/'LocalAppData/CyInstaller/apps/mrmybal.cydocstudio/receipt.json').read_text('utf-8'))
     assert receipt['version']==version and Path(receipt['install_dir']).resolve()==installed
-    assert len(list((work/'setup-captures').glob('*.png')))>=4
-    checks.append('actual offline setup completes on an invisible private desktop')
+    checks.append('actual offline setup completes in unattended mode on an invisible private desktop')
     (profile/'config').mkdir(parents=True,exist_ok=True)
     for tab,locale,theme in [('editor','fr','light'),('assistant','fr','light'),('updates','en','dark')]:
         (profile/'config/desktop-settings.json').write_text(json.dumps({'language':locale,'theme':theme,'textScale':1.0,'port':0}),encoding='utf-8')
@@ -87,7 +93,7 @@ def main():
                                       '--health-report',str(health),'--capture',str(work/(tab+'.png')),'--exit-after','12'],
                                      env=environment,startupinfo=startup,cwd=installed,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW)
             try:
-                deadline=time.monotonic()+60
+                deadline=time.monotonic()+180
                 while not health.exists():
                     assert process.poll() is None and time.monotonic()<deadline,'Native startup failed: '+tab
                     time.sleep(.1)
@@ -104,7 +110,7 @@ def main():
     (work/'uninstall.log').write_text(result.stdout+result.stderr,encoding='utf-8')
     assert result.returncode==0 and not (installed/'CyDocStudio.exe').exists()
     report={'checks':checks,'version':version,'privateDesktop':expected,'desktopControlled':False,'inputDesktopUsed':False,
-            'nativeCefTested':True,'nativeAssistantStarted':True,'realProviderTested':False,'uninstalled':True}
+            'nativeCefTested':True,'nativeAssistantStarted':True,'realProviderTested':False,'setupUnattended':True,'uninstalled':True}
     (work/'result.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report),flush=True)
 

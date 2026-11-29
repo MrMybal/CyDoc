@@ -4,15 +4,15 @@ title: CyDoc Studio
 description: Write, organize and publish documentation with the visual and Markdown editor.
 section: Getting started
 order: 3
-revision: 7
+revision: 9
 ---
 CyDoc Studio is the optional editor for CyDoc manuals. Work locally without an account, or join a hosted workspace to write with your team. Your published documentation remains independent of Studio.
 
 ## Start locally {#start}
 
-[See available Studio downloads](https://github.com/MrMybal/CyDoc/releases). Studio 0.2.0 provides native packages for Windows x64 and Linux x64: a Windows `.exe` setup and a Linux `.run` setup (make the latter executable before starting it). Linux requires an X11 display and OpenGL 3.3; Ubuntu 24.04 x64 is the validation target. The installer lists required runtime libraries before installation.
+[See available Studio downloads](https://github.com/MrMybal/CyDoc/releases). Studio 0.2.1 provides native packages for Windows x64 and Linux x64: a Windows `.exe` setup and a Linux `.run` setup (make the latter executable before starting it). Linux requires an X11 display and OpenGL 3.3; Ubuntu 24.04 x64 is the validation target. The installer lists required runtime libraries before installation.
 
-Start **CyDocStudio.exe** on Windows or **CyDocStudio** on Linux. The application opens directly without registration or sign-in. A portable payload can also be extracted in full; keep its adjacent folders together. Managed updates require installation with CyInstaller.
+Start **CyDocStudio.exe** on Windows or **CyDocStudio** on Linux. The application opens directly without registration or sign-in. Choose a setup or extract the complete `*-portable.zip`; the autonomous portable includes CyInstaller. Keep its adjacent folders, including `_cyinstall/` and `UserData/`, together.
 
 The **Editor**, **Documentation**, **Assistant**, **Updates**, **Options** and **Local MCP / SDK** tabs occupy the application window. Documentation opens the bundled manual in its own view. Returning to Editor retains your working page and scroll position.
 
@@ -98,10 +98,18 @@ Give a conversation a name to keep its private history, and leave **Restore save
 
 ## Install and update Studio {#updates}
 
-Studio 0.2.0 includes CyInstaller setup and an **Updates** tab. For a first managed installation, close the portable editor and run the offline setup into a separate, empty installation folder. Your existing projects, job outputs and browser drafts retain their data locations. Preferences are copied into the existing data folder's `config/` subdirectory; their old copies remain available.
+Studio 0.2.1 includes CyInstaller setup and an **Updates** tab. Close Studio before running the offline setup into an empty installation folder. Existing installed projects, job outputs and browser drafts retain their data locations. Installed and autonomous portable copies use distinct data folders; switching between them requires an explicit copy of your private data. Preferences from older installations are copied into the existing data folder's `config/` subdirectory; their old copies remain available.
 
 In an installed copy, open Updates and select **Check for updates** for a fresh check. **Open CyInstaller** displays the available release and its notes. Choosing **Later** keeps Studio open. After you accept an update, Studio waits for pending work to be saved, then lets the installer close and replace the program. If saving fails, reconnect the editor and retry; the update must not discard a draft.
 
 The installer manages verification, relaunch and the previous version. After a successful update, Studio displays the version it came from. If repeated launches cannot complete initialization, the installer can offer recovery to the previous version. An offline or failed check is shown explicitly rather than reported as up to date.
 
-Portable and development copies do not check automatically. They need a genuine setup before managed updates are available. Online checks also require the publisher's signed release files to be published; preparing a setup locally does not publish them. A normal uninstall retains preferences and work; read the installer’s additional deletion choices before removing user files.
+The complete 0.2.1 portable archive includes its own updater and stores private data in its local `UserData/` folder. Keep that whole folder when moving a copy: workspace-created projects follow it, while attached external application folders retain their locations. Development and raw build copies need setup or a complete portable archive before managed updates are available. Online checks require accessible release files on GitHub and verify their SHA-256 over HTTPS, without a cryptographic update signature. A normal uninstall retains preferences and work; read the installer’s additional deletion choices before removing user files.
+
+### Migrating from Studio 0.2.0
+
+Studio 0.2.0 adopted Ed25519. Its updater correctly refuses the switch to GitHub-only verification. Close Studio, back up its existing data folder, uninstall the old managed copy while keeping configuration/data/user files, then install 0.2.1 in an empty destination. Keep the same per-user data folder. This is an explicit reinstall, not an ordinary automatic update. Never edit the old trust receipt to bypass the refusal.
+
+For an old raw portable copy, settings and projects remain in the usual per-user data folder. To adopt an autonomous portable copy, close both copies and explicitly copy those private data into the new portable `UserData/` folder; keep the original backup. The application does not silently move shared data.
+
+Linux `.deb` users install the verified local package with APT; later updates use the GitHub `.deb` through the local CyInstaller engine. No publisher APT repository is configured. GitHub-only verification uses HTTPS and SHA-256, without a cryptographic update signature.

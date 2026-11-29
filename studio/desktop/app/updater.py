@@ -7,7 +7,9 @@ from pathlib import Path
 import subprocess
 import time
 import threading
+import shlex
 from platform_paths import executable_name
+from portable import portable_data_root
 
 APP_ID = 'mrmybal.cydocstudio'
 
@@ -39,6 +41,7 @@ class UpdateService:
         self.process = None
         self.closing = False
         self.mode = 'development' if self.root is None else 'portable'
+        self.is_portable = False
         if self.root:
             directory = self.root/'_cyinstall'
             self.cli, self.ui = directory/executable_name('cyinstall'), directory/executable_name('cyinstall-ui')
@@ -48,6 +51,9 @@ class UpdateService:
                     pointer = json.loads((directory/'app-install.json').read_text('utf-8-sig'))
                     manifest = json.loads((directory/'cyinstaller.json').read_text('utf-8-sig'))
                     if pointer.get('app_id') == APP_ID and manifest.get('app', {}).get('id') == APP_ID and self.cli.is_file() and self.ui.is_file():
+                        self.is_portable = portable_data_root(self.root) is not None
+                        if pointer.get('portable') and not self.is_portable:
+                            raise ValueError('A portable receipt requires its generated marker.')
                         self.mode = 'managed'
                 except (OSError, ValueError):
                     pass
@@ -143,7 +149,7 @@ class UpdateService:
         arguments = ['startup'] if recovery else ['update', 'ui']
         arguments += ['--wait-pid', str(os.getpid()), '--relaunch']
         if self.relaunch_arguments:
-            arguments += ['--relaunch-args', subprocess.list2cmdline(self.relaunch_arguments)]
+            arguments += ['--relaunch-args', subprocess.list2cmdline(self.relaunch_arguments) if os.name == 'nt' else shlex.join(self.relaunch_arguments)]
         flags = getattr(subprocess, 'DETACHED_PROCESS', 0) | getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0)
         try:
             self.window = subprocess.Popen([str(self.ui), *arguments],

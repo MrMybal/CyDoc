@@ -72,7 +72,7 @@ export class Workspace {
         await this.initialize(root,name);
       }
     }
-    const project = { id, name, root, git: !!(input.remote || input.git), members: user === this.db.localUser ? {} : { [user.id]: 'owner' }, created: Date.now() };
+    const project = { id, name, root, managed: !input.path, git: !!(input.remote || input.git), members: user === this.db.localUser ? {} : { [user.id]: 'owner' }, created: Date.now() };
     await this.config(project);
     if (input.git && !input.remote) await gitAction(project, 'enable');
     await this.db.change(data => { data.projects[id] = project; });
